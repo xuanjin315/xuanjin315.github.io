@@ -35,7 +35,8 @@ export const site = {
   title: 'Xuanjin Dong',
 
   /** Site description. Used in meta tags. */
-  description: 'A simple, clean, and responsive Astro template for academics. Powered by as-folio.',
+  description:
+    'Personal academic homepage of Xuanjin Dong — NLP, Mechanistic Interpretability, and LLM Factuality.',
 
   /** Language code for the site. */
   lang: 'en',
@@ -50,7 +51,7 @@ export const site = {
     email: 'xd2472@nyu.edu',
 
     /** Path to profile photo. Place image in public/assets/img/. */
-    avatar: '/assets/img/prof_pic.jpg',
+    avatar: '/assets/img/avatar-xd.svg',
 
     /**
      * Subtitle below your name on the about page.
@@ -58,16 +59,14 @@ export const site = {
      */
     subtitle: `Undergraduate
       &nbsp;·&nbsp;
-      <a href="">New York University</a>,
+      <a href="https://www.nyu.edu/" target="_blank" rel="noopener noreferrer">New York University</a>,
       New York`,
 
     /**
      * Address block below profile photo.
      * HTML is supported.
      */
-    moreInfo: `<p></p>
-      <p></p>
-      <p></p>`,
+    moreInfo: `<p>New York, NY</p>`,
   },
 
   // ─── Social links ──────────────────────────────────────────────────────────
@@ -82,13 +81,13 @@ export const site = {
     email: 'xd2472@nyu.edu',
     x_username: undefined as string | undefined,
     linkedin_username: undefined as string | undefined,
-    github_username: undefined as string | undefined,
+    github_username: 'xuanjin315' as string | undefined,
     gitlab_username: undefined as string | undefined,
     /** Google Scholar user ID — the part after user= in your Scholar URL */
-    scholar_userid: 'qc6CJjYAAAAJ',
+    scholar_userid: undefined as string | undefined,
     orcid_id: undefined as string | undefined,
     /** Inspire HEP author ID */
-    inspire_id: '1010907',
+    inspire_id: undefined as string | undefined,
     researchgate_username: undefined as string | undefined,
     arxiv_id: undefined as string | undefined,
     youtube_id: undefined as string | undefined,
@@ -97,9 +96,9 @@ export const site = {
     bluesky_handle: undefined as string | undefined,
     medium_username: undefined as string | undefined,
     /** Path to CV PDF in public/assets/pdf/ */
-    cv_pdf: '/assets/pdf/example_pdf.pdf',
+    cv_pdf: undefined as string | undefined,
     /** Show RSS icon in social links */
-    rss_icon: true,
+    rss_icon: false,
   },
 
   // ─── Navigation ────────────────────────────────────────────────────────────
@@ -118,19 +117,9 @@ export const site = {
      */
     items: [
       { label: 'about', href: '/' },
-      { label: 'blog', href: '/blog/' },
       { label: 'publications', href: '/publications/' },
       { label: 'projects', href: '/projects/' },
-      { label: 'repositories', href: '/repositories/' },
       { label: 'cv', href: '/cv/' },
-      {
-        label: 'more',
-        children: [
-          { label: 'teaching', href: '/teaching/' },
-          { label: 'people', href: '/people/' },
-          { label: 'books', href: '/books/' },
-        ],
-      },
     ] as NavItem[],
   },
 
@@ -153,7 +142,7 @@ export const site = {
      * 'normal'  — sits at the natural bottom of page content (only visible when scrolled down)
      * 'hidden'  — footer is not rendered at all
      */
-    position: 'sticky' as 'sticky' | 'normal' | 'hidden',
+    position: 'normal' as 'sticky' | 'normal' | 'hidden',
   },
 
   // ─── CV page ───────────────────────────────────────────────────────────────
@@ -166,15 +155,15 @@ export const site = {
      */
     format: 'rendercv' as 'rendercv' | 'jsonresume',
     /** Path to CV PDF for the download button in public/assets/pdf/. */
-    pdfPath: '/assets/pdf/example_pdf.pdf',
+    pdfPath: '',
   },
 
   // ─── Blog ──────────────────────────────────────────────────────────────────
 
   blog: {
     /** Name shown in the blog page heading. */
-    name: 'as-folio',
-    description: 'A simple, clean, and responsive Astro template for academics.',
+    name: 'Xuanjin Dong',
+    description: 'Notes on NLP, mechanistic interpretability, and LLM factuality.',
     /** Number of posts per page. */
     postsPerPage: 5,
     /**
@@ -214,7 +203,7 @@ export const site = {
 
   latestPosts: {
     /** Show latest blog posts section on the about page. */
-    enabled: true,
+    enabled: false,
     scrollable: true,
     limit: 3 as number | undefined,
   },
@@ -328,7 +317,7 @@ export const site = {
      * Set to a calendar address like 'user@gmail.com' to show the embed.
      * Leave empty string to hide the calendar section entirely.
      */
-    calendarId: 'test@gmail.com' as string,
+    calendarId: '' as string,
     /** Timezone for the Google Calendar embed (e.g., 'America/New_York'). */
     timezone: 'America/New_York' as string,
   },
@@ -344,7 +333,7 @@ export const site = {
       altmetric: true,
       dimensions: true,
       googleScholar: true,
-      inspirehep: true,
+      inspirehep: false,
     },
     /**
      * Max number of authors shown before "and N more..." link.
@@ -358,7 +347,7 @@ export const site = {
      * Defaults to the last word of `site.author.name` when not set.
      * Override explicitly if your publications use a different name form.
      */
-    authorLastName: undefined as string | undefined,
+    authorLastName: 'Dong' as string | undefined,
     /** Path prefix (relative to public/) for publication preview images. */
     previewDir: '/assets/img/publication_preview/',
     /** Path prefix (relative to public/) for publication PDFs and supplements. */
@@ -408,7 +397,7 @@ export const site = {
   pages: {
     projects: {
       /** Description shown below the "projects" heading on the projects page. */
-      description: 'A growing collection of your cool projects.',
+      description: 'Selected research directions and open-source tools.',
     },
     teaching: {
       /** Description shown below the "teaching" heading on the teaching page. */
@@ -423,7 +412,7 @@ export const site = {
      * Default color theme.
      * 'system' follows OS preference.
      */
-    default: 'system' as 'light' | 'dark' | 'system',
+    default: 'dark' as 'light' | 'dark' | 'system',
 
     /**
      * Primary accent color used for links, active nav items, badges, and highlights.
@@ -439,10 +428,10 @@ export const site = {
      *   Custom hover:     { light: '#0076df', dark: '#68c0d9', hoverLight: '#0a53be', hoverDark: '#9fd8ea' }
      */
     color: {
-      light: 'auto' as string,
-      dark: 'auto' as string,
-      hoverLight: 'auto' as string,
-      hoverDark: 'auto' as string,
+      light: '#0284c7' as string,
+      dark: '#38bdf8' as string,
+      hoverLight: '#0369a1' as string,
+      hoverDark: '#7dd3fc' as string,
     },
   },
 } as const;

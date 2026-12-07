@@ -1,12 +1,13 @@
 /*
- * Typography — matches al-folio's font stack exactly.
- * Fonts are loaded via Google Fonts in Base.astro.
+ * Minimalist Sci-Fi Academic Typography
+ * Display: Space Grotesk | Body: Plus Jakarta Sans | Mono: JetBrains Mono
  */
 
 @theme {
-  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
-  --font-condensed: 'Roboto Condensed', 'Arial Narrow', sans-serif;
-  --font-mono: 'Source Code Pro', 'Roboto Mono', 'Fira Code', ui-monospace, monospace;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-condensed: 'Space Grotesk', 'Roboto Condensed', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Source Code Pro', ui-monospace, monospace;
 }
 
 /* ─── Base typography ────────────────────────────────────────────────────── */
@@ -14,7 +15,7 @@
 html {
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -31,9 +32,16 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-sans);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   scroll-margin-top: 66px; /* offset for fixed navbar */
+}
+
+.navbar a,
+.navbar button {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
 }
 
 /* Links */

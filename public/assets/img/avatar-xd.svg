@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Xuanjin Dong Monogram">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#070a0f" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="#0b1018" />
+  <rect width="400" height="400" rx="28" fill="url(#grid)" />
+  <rect width="400" height="400" rx="28" fill="url(#glow)" />
+  <rect x="14" y="14" width="372" height="372" rx="20" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.5" />
+  <path d="M 36 52 L 36 36 L 52 36 M 348 36 L 364 36 L 364 52 M 36 348 L 36 364 L 52 364 M 348 364 L 364 364 L 364 348" fill="none" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="2" />
+  <text x="200" y="218" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-size="112" font-weight="600" letter-spacing="6" fill="#f8fafc">XD</text>
+  <text x="200" y="274" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="4" fill="#38bdf8">NYU // NLP</text>
+</svg>

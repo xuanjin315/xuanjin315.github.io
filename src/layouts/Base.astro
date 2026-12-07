@@ -68,7 +68,7 @@ const personJsonLd = isHome ? JSON.stringify({
 ---
 
 <!doctype html>
-<html lang={site.lang} data-theme="light">
+<html lang={site.lang} data-theme={site.theme.default === 'dark' ? 'dark' : 'light'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,7 +82,13 @@ const personJsonLd = isHome ? JSON.stringify({
     <link rel="icon" href={`${site.base}/favicon.svg`} type="image/svg+xml" />
     <link rel="alternate icon" href={`${site.base}/favicon.ico`} />
 
-    <!-- Fonts are self-hosted via Fontsource (imported in global.css) — no FOUT -->
+    <!-- Modern minimalist sci-fi typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- KaTeX CSS is bundled via global.css (@import 'katex/dist/katex.min.css') -->
 
