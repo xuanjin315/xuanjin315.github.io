@@ -50,10 +50,21 @@ h1.hero-title {
   color: var(--global-heading-color);
 }
 
+.navbar .nav-link,
+.hero-actions .action {
+  font: 500 0.9375rem/1.4 var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
 @media (max-width: 47.99rem) {
   h1.hero-title {
     font-size: clamp(2.25rem, 11.7vw, 4.5rem);
     line-height: 1;
+  }
+
+  .navbar .nav-link,
+  .hero-actions .action {
+    font-size: clamp(0.8125rem, 3.6vw, 0.875rem);
   }
 }
 

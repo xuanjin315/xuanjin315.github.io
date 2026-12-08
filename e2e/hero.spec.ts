@@ -33,6 +33,7 @@ for (const viewport of [
       ['.statement p', 'Inter', '400'],
       ['.wordmark', 'Outfit', '500'],
       ['nav .nav-link', 'Inter', '500'],
+      ['.hero-actions .action', 'Inter', '500'],
     ]) {
       const element = page.locator(selector).first();
       await expect(element).toHaveCSS('font-family', new RegExp(family));
@@ -52,6 +53,7 @@ for (const viewport of [
     }
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.hero-actions .action').first()).toHaveCSS('text-transform', 'none');
     await expect(page.locator('.hero-band .section-eyebrow')).toHaveCount(0);
     await expect(page.locator('.hero-band img:not([data-hero-field] img)')).toHaveCount(0);
     await expect(page.locator('.hero-scroll-cue')).toBeVisible();
