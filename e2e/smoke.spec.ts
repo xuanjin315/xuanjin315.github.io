@@ -42,7 +42,7 @@ test('route defaults follow navigation and browser history', async ({ page }) =>
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)');
 
-  await page.locator('nav').getByRole('link', { name: 'EXPERIENCE' }).click();
+  await page.locator('nav').getByRole('link', { name: 'Experience', exact: true }).click();
   await expect(root).toHaveAttribute('data-theme', 'light');
   await expect(root).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await page.goBack();
@@ -59,17 +59,17 @@ test('theme overrides persist independently for home and inner pages', async ({ 
   await toggle.click();
   await expect(root).toHaveAttribute('data-theme', 'light');
 
-  await nav.getByRole('link', { name: 'PROJECTS' }).click();
+  await nav.getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
   await expect(root).toHaveAttribute('data-theme', 'light');
   await toggle.click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
-  await nav.getByRole('link', { name: 'PUBLICATIONS' }).click();
+  await nav.getByRole('link', { name: 'Publications', exact: true }).click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'dark');
 
-  await nav.getByRole('link', { name: 'ABOUT' }).click();
+  await nav.getByRole('link', { name: 'About', exact: true }).click();
   await expect(root).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'light');
@@ -88,7 +88,7 @@ test('a theme choice survives a soft navigation when storage is unavailable', as
   await expect(root).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: 'Toggle theme' }).click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
-  await page.locator('nav').getByRole('link', { name: 'EXPERIENCE' }).click();
+  await page.locator('nav').getByRole('link', { name: 'Experience', exact: true }).click();
   await expect(page).toHaveURL(/\/experience\/$/);
   await expect(root).toHaveAttribute('data-theme', 'dark');
 });

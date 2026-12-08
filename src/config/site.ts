@@ -115,10 +115,10 @@ export const site = {
      * `href` values are relative to the site root (base is prepended automatically).
      */
     items: [
-      { label: 'ABOUT', href: '/' },
-      { label: 'EXPERIENCE', href: '/experience/' },
-      { label: 'PUBLICATIONS', href: '/publications/' },
-      { label: 'PROJECTS', href: '/projects/' },
+      { label: 'About', href: '/' },
+      { label: 'Experience', href: '/experience/' },
+      { label: 'Publications', href: '/publications/' },
+      { label: 'Projects', href: '/projects/' },
     ] as NavItem[],
   },
 

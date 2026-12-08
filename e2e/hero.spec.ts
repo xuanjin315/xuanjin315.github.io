@@ -32,7 +32,7 @@ for (const viewport of [
       ['h1.hero-title', 'Outfit', '400'],
       ['.statement p', 'Inter', '400'],
       ['.wordmark', 'Outfit', '500'],
-      ['nav .nav-link', 'JetBrains Mono', '400'],
+      ['nav .nav-link', 'Inter', '500'],
     ]) {
       const element = page.locator(selector).first();
       await expect(element).toHaveCSS('font-family', new RegExp(family));
@@ -68,10 +68,10 @@ for (const viewport of [
       contentType: 'image/png',
     });
 
-    await page.locator('nav').getByRole('link', { name: 'EXPERIENCE' }).click();
+    await page.locator('nav').getByRole('link', { name: 'Experience', exact: true }).click();
     await expect(page).toHaveURL(/\/experience\/$/);
     await expect(page.locator('canvas, [data-hero-field]')).toHaveCount(0);
-    await page.locator('nav').getByRole('link', { name: 'ABOUT' }).click();
+    await page.locator('nav').getByRole('link', { name: 'About', exact: true }).click();
     await expect(field).toHaveAttribute('data-renderer', supportsWebGL ? 'webgl' : 'static');
     expect(errors).toEqual([]);
   });
