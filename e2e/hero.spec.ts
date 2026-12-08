@@ -29,9 +29,10 @@ for (const viewport of [
     await page.evaluate(() => document.fonts.ready);
 
     for (const [selector, family, weight] of [
-      ['h1.hero-title', 'Space Grotesk', '600'],
+      ['h1.hero-title', 'Outfit', '400'],
       ['.statement p', 'Inter', '400'],
-      ['.hero-band .section-eyebrow', 'JetBrains Mono', '500'],
+      ['.wordmark', 'Outfit', '500'],
+      ['nav .nav-link', 'JetBrains Mono', '400'],
     ]) {
       const element = page.locator(selector).first();
       await expect(element).toHaveCSS('font-family', new RegExp(family));
@@ -50,6 +51,9 @@ for (const viewport of [
       ).toBe(true);
     }
 
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.hero-band .section-eyebrow')).toHaveCount(0);
+    await expect(page.locator('.hero-scroll-cue')).toBeVisible();
     expect(fontRequests.length).toBeGreaterThan(0);
     expect(fontRequests.every((url) => new URL(url).origin === new URL(page.url()).origin)).toBe(
       true,

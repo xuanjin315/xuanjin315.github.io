@@ -1254,6 +1254,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/outfit@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/outfit@npm:5.3.1"
+  checksum: 10c0/3d7a19649d244123a9f78eb8f2695629c4942c1da6ccf44e40877583d018754907a73c4ed347a85ee4e5d203ec5395784007c3e27e580c23bbf3bf22540e7460
+  languageName: node
+  linkType: hard
+
 "@fontsource/roboto-condensed@npm:^5.2.8":
   version: 5.2.8
   resolution: "@fontsource/roboto-condensed@npm:5.2.8"
@@ -1272,13 +1279,6 @@ __metadata:
   version: 5.2.7
   resolution: "@fontsource/source-code-pro@npm:5.2.7"
   checksum: 10c0/bc661c628352579d773dab6de9280522d55e8af9ff4fc74ac4c03cd0845755e9b89944bf898b66372ebf0fb1f09a875167dff7111a013087ae1bd8cef852383d
-  languageName: node
-  linkType: hard
-
-"@fontsource/space-grotesk@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/space-grotesk@npm:5.3.1"
-  checksum: 10c0/515599d7f730e1a0360041b9e843867ad0f6976aaa6de4477019398d152bf5bd26d3ea894dfea28f7d96e83365b860f24fbe696ce295ae537964052dfb3f31cd
   languageName: node
   linkType: hard
 
@@ -3617,10 +3617,10 @@ __metadata:
     "@eslint/js": "npm:^10.0.0"
     "@fontsource/inter": "npm:^5.3.1"
     "@fontsource/jetbrains-mono": "npm:^5.3.1"
+    "@fontsource/outfit": "npm:^5.3.1"
     "@fontsource/roboto": "npm:^5.2.10"
     "@fontsource/roboto-condensed": "npm:^5.2.8"
     "@fontsource/source-code-pro": "npm:^5.2.7"
-    "@fontsource/space-grotesk": "npm:^5.3.1"
     "@iconify-json/academicons": "npm:^1.2.4"
     "@iconify-json/fa-brands": "npm:^1.2.2"
     "@iconify-json/fa-regular": "npm:^1.2.2"

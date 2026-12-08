@@ -53,17 +53,3 @@
     display: block;
   }
 </style>
-
-<script>
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element) || !event.target.closest('[data-light-toggle]')) return;
-    const root = document.documentElement;
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = root.dataset.themeSetting = theme;
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {
-      /* The current page can still switch themes without storage. */
-    }
-  });
-</script>

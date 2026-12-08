@@ -403,10 +403,12 @@ export const site = {
 
   theme: {
     /**
-     * Default color theme.
+     * Default color theme on the homepage.
      * 'system' follows OS preference.
      */
     default: 'dark' as 'light' | 'dark' | 'system',
+    /** Default color theme on all inner pages. */
+    innerDefault: 'light' as 'light' | 'dark' | 'system',
 
     /**
      * Primary accent color used for links, active nav items, badges, and highlights.

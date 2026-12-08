@@ -1,6 +1,6 @@
 /** Editorial copy and visibility for the homepage bands. */
 export const homepage = {
-  eyebrow: 'New York University · Undergraduate Researcher',
+  scrollCue: 'Scroll',
   actions: {
     email: 'Email',
     github: 'GitHub',

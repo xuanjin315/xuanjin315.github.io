@@ -32,6 +32,12 @@ const papers = site.selectedPapers.enabled
   ? parseBibtex(bibRaw).filter((entry) => getBoolField(entry, 'selected'))
   : [];
 const preview = [...experience.education.slice(0, 1), ...experience.research.slice(0, 1)];
+const scrollTarget = [
+  home.research.enabled && 'research-heading',
+  home.experience.enabled && preview.length > 0 && 'experience-heading',
+  (updates.length > 0 || posts.length > 0) && 'updates-heading',
+  site.selectedPapers.enabled && 'publications-heading',
+].find(Boolean);
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
@@ -53,8 +59,8 @@ const topicMarks = [
     {site.features.editorialMotion && <HeroParticleField />}
     <div class="page-container hero-layout">
       <div class="hero-copy">
-        <p class="section-eyebrow">{home.eyebrow}</p>
         <h1 class="hero-title">{author.name}</h1>
+        <span class="hero-rule" aria-hidden="true"></span>
         <div class="statement"><AboutContent /></div>
         <div class="hero-actions">
           <a class="action primary" href={`mailto:${author.email}`}>
@@ -82,6 +88,15 @@ const topicMarks = [
         </div>
       </div>
     </div>
+    {
+      scrollTarget && (
+        <div class="page-container hero-footer">
+          <a class="hero-scroll-cue" href={`#${scrollTarget}`} aria-describedby={scrollTarget}>
+            {home.scrollCue} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      )
+    }
   </header>
 
   {
@@ -246,10 +261,11 @@ const topicMarks = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    display: grid;
-    align-items: center;
-    min-height: clamp(28rem, 35vw, 31.5rem);
-    padding-block: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(calc(100svh - var(--navbar-height)), 48rem);
+    padding-block: 5rem;
     background: var(--global-bg-color);
   }
   .hero-layout {
@@ -268,14 +284,19 @@ const topicMarks = [
   .band.alternate {
     background: var(--global-section-alt);
   }
-  .hero-copy .section-eyebrow {
-    text-wrap: balance;
-  }
   .hero-title {
-    margin-block: 1.1rem 1.35rem;
+    width: min-content;
+    margin: 0;
+  }
+  .hero-rule {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    margin-block: 1.5rem;
+    background: var(--global-heading-color);
   }
   .statement {
-    max-width: 62ch;
+    max-width: 44ch;
     text-wrap: pretty;
   }
   .statement :global(p) {
@@ -306,9 +327,9 @@ const topicMarks = [
   }
   .action {
     min-height: 2.6rem;
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 1rem;
     border: 1px solid var(--global-border-hover);
-    border-radius: 4px;
+    border-radius: 999px;
     color: var(--global-heading-color);
     transition:
       border-color 0.18s,
@@ -318,14 +339,10 @@ const topicMarks = [
   .action:hover,
   .action:focus-visible {
     border-color: var(--global-heading-color);
+    background: var(--global-sheen);
   }
   .action.primary {
-    background: var(--global-heading-color);
     border-color: var(--global-heading-color);
-    color: var(--global-bg-color);
-  }
-  .action.primary:hover {
-    background: var(--global-hover-color);
   }
   .action svg {
     width: 1rem;
@@ -336,6 +353,43 @@ const topicMarks = [
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1;
+  }
+  .hero-footer {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 1.25rem;
+    pointer-events: none;
+  }
+  .hero-scroll-cue {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    font: 400 0.7rem/1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--scroll-cue-color, var(--global-text-color-light));
+    pointer-events: auto;
+  }
+  :global(html[data-theme='dark']) .hero-band {
+    --scroll-cue-color: rgba(255, 255, 255, 0.46);
+  }
+  .hero-scroll-cue:hover,
+  .hero-scroll-cue:focus-visible {
+    color: var(--global-heading-color);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll-cue span {
+      animation: cue-pulse 3s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes cue-pulse {
+    from {
+      opacity: 0.65;
+    }
+    to {
+      opacity: 1;
+    }
   }
   .split-layout {
     display: grid;
@@ -451,12 +505,19 @@ const topicMarks = [
   }
   @media (max-width: 47.99rem) {
     .hero-band {
-      --hero-art-height: clamp(13.5rem, 56vw, 16rem);
-      min-height: auto;
-      padding-top: 3.5rem;
+      --hero-art-height: clamp(12rem, 53vw, 16rem);
+      --hero-art-bottom: 3.25rem;
+      padding-top: clamp(2.5rem, 5.6svh, 4rem);
     }
     .hero-band.with-field {
-      padding-bottom: calc(var(--hero-art-height) + 0.75rem);
+      padding-bottom: calc(var(--hero-art-height) + var(--hero-art-bottom) + 1rem);
+    }
+    .hero-footer {
+      bottom: 0.55rem;
+    }
+    .hero-title {
+      width: auto;
+      text-wrap: balance;
     }
     .hero-copy {
       width: 100%;

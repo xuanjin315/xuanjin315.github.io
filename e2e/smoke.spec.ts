@@ -33,34 +33,64 @@ test('legacy cv URL leads to experience', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'EXPERIENCE' })).toBeVisible();
 });
 
-// ── Dark mode ─────────────────────────────────────────────────────────────────
+// ── Route themes ──────────────────────────────────────────────────────────────
 
-test('dark mode preference persists after navigation', async ({ page }) => {
+test('route defaults follow navigation and browser history', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   await page.goto('/');
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)');
 
-  // Set dark mode via localStorage (simulates user toggling to dark)
-  await page.evaluate(() => {
-    localStorage.setItem('theme', 'dark');
-    document.documentElement.setAttribute('data-theme', 'dark');
-  });
-
-  // Navigate away and back — theme should be restored by the inline script
-  await page.goto('/blog/');
-  const theme = await page.locator('html').getAttribute('data-theme');
-  expect(theme).toBe('dark');
+  await page.locator('nav').getByRole('link', { name: 'EXPERIENCE' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await expect(root).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.goBack();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await page.goForward();
+  await expect(root).toHaveAttribute('data-theme', 'light');
 });
 
-test('light mode preference persists after navigation', async ({ page }) => {
+test('theme overrides persist independently for home and inner pages', async ({ page }) => {
   await page.goto('/');
+  const root = page.locator('html');
+  const toggle = page.getByRole('button', { name: 'Toggle theme' });
+  const nav = page.locator('nav');
+  await toggle.click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
 
-  await page.evaluate(() => {
-    localStorage.setItem('theme', 'light');
-    document.documentElement.setAttribute('data-theme', 'light');
+  await nav.getByRole('link', { name: 'PROJECTS' }).click();
+  await expect(page).toHaveURL(/\/projects\/$/);
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await toggle.click();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await nav.getByRole('link', { name: 'PUBLICATIONS' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+
+  await nav.getByRole('link', { name: 'ABOUT' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+});
+
+test('a theme choice survives a soft navigation when storage is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Storage is blocked', 'SecurityError');
+      },
+    });
   });
-
   await page.goto('/publications/');
-  const theme = await page.locator('html').getAttribute('data-theme');
-  expect(theme).toBe('light');
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await page.locator('nav').getByRole('link', { name: 'EXPERIENCE' }).click();
+  await expect(page).toHaveURL(/\/experience\/$/);
+  await expect(root).toHaveAttribute('data-theme', 'dark');
 });
 
 // ── Navigation ────────────────────────────────────────────────────────────────

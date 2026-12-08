@@ -551,7 +551,7 @@ Announcements appear on the About page (if `site.announcements.enabled: true`) a
 
 ## 14. Dark mode
 
-The site opens in dark mode. With `site.features.darkmode` enabled, visitors can use the navbar toggle to save a light or dark preference. Set `theme.default` to `'system'` to follow the operating system for first-time visitors.
+The homepage opens in dark mode, and interior pages open in light mode. In `src/config/site.ts`, `theme.default` sets the homepage default and `theme.innerDefault` sets the interior default. Either can use `'system'` to follow the operating system. The navbar toggle saves a separate preference for each group when `site.features.darkmode` is enabled.
 
 ### Theme color
 
@@ -560,6 +560,7 @@ Set the link and control colors in `src/config/site.ts`.
 ```typescript
 theme: {
   default: 'dark',
+  innerDefault: 'light',
   color: {
     light: '#09090B',
     dark: '#FAFAFA',
@@ -725,7 +726,7 @@ features: {
 
 ## 22. Custom styles
 
-Edit the surface, text and divider colors in `src/styles/_colors.css`. The `:root` rule defines the light palette, and `html[data-theme='dark']` defines the dark palette. Fontsource supplies Space Grotesk for headings, Inter for body copy and JetBrains Mono for navigation and metadata. The font imports live in `src/styles/global.css`, and `src/styles/_typography.css` sets their sizes and weights.
+Edit the surface, text and divider colors in `src/styles/_colors.css`. The `:root` rule defines the light palette, and `html[data-theme='dark']` defines the dark palette. Fontsource supplies Outfit for headings, Inter for body copy and JetBrains Mono for navigation and metadata. The font imports live in `src/styles/global.css`, and `src/styles/_typography.css` sets their sizes and weights.
 
 ---
 
