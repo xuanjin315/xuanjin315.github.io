@@ -27,15 +27,14 @@
   ],
   "work": [
     {
-      "name": "Undergraduate Research · NLP & Mechanistic Interpretability",
+      "name": "Undergraduate Research · NLP & Interpretability",
       "position": "Student Researcher",
       "location": "Shanghai, China",
       "startDate": "2026",
-      "summary": "Since summer 2026, investigating internal computation, factual faithfulness, and context–prior conflicts in large language models.",
+      "summary": "Studying internal representations, faithfulness, and inference-time interventions in large language models. Started in summer 2026.",
       "highlights": [
-        "Study how cross-layer attention and feed-forward update dynamics govern factual allegiance along fixed generation trajectories.",
-        "Build large-scale, multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch.",
-        "Investigate training-free, localized activation steering and the empirical boundaries between predictive separability and causal controllability."
+        "Analyze how Transformer internals arbitrate between contextual evidence and parametric knowledge.",
+        "Develop multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch."
       ]
     },
     {

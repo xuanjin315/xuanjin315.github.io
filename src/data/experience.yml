@@ -8,15 +8,14 @@ education:
     honors: []
 
 research:
-  - title: Undergraduate Research · NLP & Mechanistic Interpretability
+  - title: Undergraduate Research · NLP & Interpretability
     role: Student Researcher
     location: Shanghai, China
     period: Summer 2026–present
-    summary: Investigating internal computation, factual faithfulness, and context–prior conflicts in large language models.
+    summary: Studying internal representations, faithfulness, and inference-time interventions in large language models.
     highlights:
-      - Study how cross-layer attention and feed-forward update dynamics govern factual allegiance along fixed generation trajectories.
-      - Build large-scale, multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch.
-      - Investigate training-free, localized activation steering and the empirical boundaries between predictive separability and causal controllability.
+      - Analyze how Transformer internals arbitrate between contextual evidence and parametric knowledge.
+      - Develop multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch.
 
 leadership:
   - title: NYU Shanghai Robotics Club

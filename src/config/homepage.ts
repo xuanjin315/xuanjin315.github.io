@@ -25,8 +25,7 @@ export const homepage = {
       },
       {
         title: 'Causal Steering',
-        summary:
-          'Testing how a targeted change to a single activation can guide a model’s response without retraining it.',
+        summary: 'Studying how interventions at inference time influence a model’s answers.',
       },
     ],
   },
