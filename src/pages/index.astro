@@ -1,15 +1,23 @@
 ---
 import HeroParticleField from '@components/HeroParticleField.astro';
+import { homepageZh } from '@config/homepage.zh';
 import { site } from '@config/site';
-import AboutContent from '@data/about.mdx';
-import { experience } from '@data/experience';
+import AboutEn from '@data/about.mdx';
+import AboutZh from '@data/about.zh.mdx';
+import { getExperience } from '@data/experience';
 import bibRaw from '@data/papers.bib?raw';
 import Base from '@layouts/Base.astro';
 import { getAuthors, getBoolField, getTitle, getVenue, getYear, parseBibtex } from '@utils/bibtex';
+import { getLocale, localePath } from '@utils/i18n';
+import { publicationLabels } from '@utils/research-i18n';
 import { getCollection, render } from 'astro:content';
 
-const home = site.homepage;
-const { base, author, socials } = site;
+const locale = getLocale(Astro.url.pathname);
+const isZh = locale === 'zh';
+const home = isZh ? homepageZh : site.homepage;
+const AboutContent = isZh ? AboutZh : AboutEn;
+const { author, socials } = site;
+const experience = getExperience(locale);
 const announcements = site.announcements.enabled
   ? (await getCollection('announcements'))
       .filter((entry) => !entry.data.hidden)
@@ -20,7 +28,11 @@ const announcements = site.announcements.enabled
       .slice(0, site.announcements.limit)
   : [];
 const updates = await Promise.all(
-  announcements.map(async (entry) => ({ date: entry.data.date, ...(await render(entry)) })),
+  announcements.map(async (entry) => ({
+    date: entry.data.date,
+    zhText: isZh && entry.data.zhText,
+    ...(await render(entry)),
+  })),
 );
 const posts = site.latestPosts.enabled
   ? (await getCollection('posts'))
@@ -42,7 +54,7 @@ const scrollTarget = [
   (updates.length > 0 || posts.length > 0) && 'updates-heading',
   site.selectedPapers.enabled && 'publications-heading',
 ].find(Boolean);
-const dateFormat = new Intl.DateTimeFormat('en-US', {
+const dateFormat = new Intl.DateTimeFormat(isZh ? 'zh-CN' : 'en-US', {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
@@ -63,7 +75,7 @@ const topicMarks = [
     {site.features.editorialMotion && <HeroParticleField />}
     <div class="page-container hero-layout">
       <div class="hero-copy">
-        <h1 class="hero-title">{author.name}</h1>
+        <h1 class="hero-title">{isZh ? site.i18n.zhName : author.name}</h1>
         <span class="hero-rule" aria-hidden="true"></span>
         <div class="statement"><AboutContent /></div>
         <div class="hero-actions">
@@ -87,8 +99,10 @@ const topicMarks = [
               </a>
             )
           }
-          <a class="action" href={`${base}/experience/`}>{home.actions.experience}</a>
-          <a class="action" href={`${base}/publications/`}>{home.actions.publications}</a>
+          <a class="action" href={localePath('/experience/', locale)}>{home.actions.experience}</a>
+          <a class="action" href={localePath('/publications/', locale)}
+            >{home.actions.publications}</a
+          >
         </div>
       </div>
     </div>
@@ -167,7 +181,7 @@ const topicMarks = [
                 </li>
               ))}
             </ol>
-            <a class="detail-link" href={`${base}/experience/`}>
+            <a class="detail-link" href={localePath('/experience/', locale)}>
               {home.experience.link}
               <span aria-hidden="true">→</span>
             </a>
@@ -190,14 +204,12 @@ const topicMarks = [
           <div>
             {updates.length > 0 && (
               <ul class:list={['entry-list', site.announcements.scrollable && 'scrollable-list']}>
-                {updates.map(({ date, Content }) => (
+                {updates.map(({ date, zhText, Content }) => (
                   <li class="entry update" data-reveal>
                     <time class="metadata" datetime={date.toISOString()}>
                       {dateFormat.format(date)}
                     </time>
-                    <div>
-                      <Content />
-                    </div>
+                    <div>{zhText ? <p>{zhText}</p> : <Content />}</div>
                   </li>
                 ))}
               </ul>
@@ -211,7 +223,7 @@ const topicMarks = [
                       <time class="metadata" datetime={data.date.toISOString()}>
                         {dateFormat.format(data.date)}
                       </time>
-                      <a href={`${base}/blog/${id}/`}>{data.title}</a>
+                      <a href={localePath(`/blog/${id}/`, locale)}>{data.title}</a>
                     </li>
                   ))}
                 </ul>
@@ -251,7 +263,7 @@ const topicMarks = [
             </ol>
           ) : (
             <p class="publication-note metadata" data-reveal>
-              {site.publications.labels.forthcoming}
+              {publicationLabels(locale).forthcoming}
             </p>
           )}
         </div>
@@ -291,6 +303,11 @@ const topicMarks = [
   .hero-title {
     width: min-content;
     margin: 0;
+  }
+  .hero-title:lang(zh) {
+    width: fit-content;
+    white-space: nowrap;
+    line-height: 1.15;
   }
   .hero-rule {
     display: block;

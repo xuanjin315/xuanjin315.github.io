@@ -13,6 +13,7 @@ import {
   getYear,
   parseBibtex,
 } from '@utils/bibtex';
+import { getLocale, localePath } from '@utils/i18n';
 import yaml from 'js-yaml';
 
 import citationsRaw from '../../data/citations.yml?raw';
@@ -28,6 +29,10 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
+const chinese = locale === 'zh';
+const listTitle = chinese ? '论文' : 'Publications';
+const listUrl = localePath('/publications/', locale);
 
 const title = getTitle(entry);
 const authorsRaw = getAuthors(entry);
@@ -126,7 +131,10 @@ const jsonLd = {
   ...(abstract ? { abstract } : {}),
 };
 
-const canonicalURL = new URL(`${site.base}/publications/${entry.key}/`, site.url).toString();
+const canonicalURL = new URL(
+  localePath(`/publications/${entry.key}/`, locale),
+  site.url,
+).toString();
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -134,15 +142,18 @@ const breadcrumbLd = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Publications',
-      item: new URL(`${site.base}/publications/`, site.url).toString(),
+      name: listTitle,
+      item: new URL(listUrl, site.url).toString(),
     },
     { '@type': 'ListItem', position: 2, name: title, item: canonicalURL },
   ],
 };
 ---
 
-<Page title={title} description={abstract ?? `${title} by ${authorsRaw}`}>
+<Page
+  title={title}
+  description={abstract ?? (chinese ? `${title}（${authorsRaw}）` : `${title} by ${authorsRaw}`)}
+>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
@@ -170,8 +181,8 @@ const breadcrumbLd = {
   </Fragment>
 
   <div class="post">
-    <nav aria-label="Breadcrumb" class="breadcrumb-nav">
-      <a href={`${site.base}/publications/`} class="breadcrumb-link">← Publications</a>
+    <nav aria-label={chinese ? '面包屑导航' : 'Breadcrumb'} class="breadcrumb-nav">
+      <a href={listUrl} class="breadcrumb-link">← {listTitle}</a>
     </nav>
 
     <header class="post-header">
@@ -275,49 +286,49 @@ const breadcrumbLd = {
         {
           suppHref && (
             <a href={suppHref} target="_blank" rel="noopener noreferrer" class="btn">
-              Supp
+              {chinese ? '补充材料' : 'Supp'}
             </a>
           )
         }
         {
           slidesHref && (
             <a href={slidesHref} target="_blank" rel="noopener noreferrer" class="btn">
-              Slides
+              {chinese ? '演示文稿' : 'Slides'}
             </a>
           )
         }
         {
           posterHref && (
             <a href={posterHref} target="_blank" rel="noopener noreferrer" class="btn">
-              Poster
+              {chinese ? '海报' : 'Poster'}
             </a>
           )
         }
         {
           video && (
             <a href={video} target="_blank" rel="noopener noreferrer" class="btn">
-              Video
+              {chinese ? '视频' : 'Video'}
             </a>
           )
         }
         {
           code && (
             <a href={code} target="_blank" rel="noopener noreferrer" class="btn">
-              Code
+              {chinese ? '代码' : 'Code'}
             </a>
           )
         }
         {
           blog && (
             <a href={blog} target="_blank" rel="noopener noreferrer" class="btn">
-              Blog
+              {chinese ? '博客' : 'Blog'}
             </a>
           )
         }
         {
           website && (
             <a href={website} target="_blank" rel="noopener noreferrer" class="btn">
-              Website
+              {chinese ? '网站' : 'Website'}
             </a>
           )
         }
@@ -402,14 +413,14 @@ const breadcrumbLd = {
       {
         abstract && (
           <section class="pub-section">
-            <h2>Abstract</h2>
+            <h2>{chinese ? '摘要' : 'Abstract'}</h2>
             <p>{abstract}</p>
           </section>
         )
       }
 
       <section class="pub-section">
-        <h2>Citation</h2>
+        <h2>{chinese ? '引用' : 'Citation'}</h2>
         <pre class="bibtex-block"><code>{bibtexBlock}</code></pre>
       </section>
     </article>

@@ -1,10 +1,12 @@
 ---
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale } from '@utils/i18n';
 import { getCollection, render } from 'astro:content';
 
 import IconCalendar from '~icons/fa-solid/calendar';
 
+const zh = getLocale(Astro.url.pathname) === 'zh';
 const all = await getCollection('teaching');
 
 // Extract year from term string, e.g. "Fall 2024" → 2024
@@ -33,11 +35,16 @@ const calendarId = site.teaching.calendarId;
 const timezone = site.teaching.timezone;
 ---
 
-<Page title="Teaching" description={`Teaching by ${site.author.name}`}>
+<Page
+  title={zh ? '教学' : 'Teaching'}
+  description={zh ? `${site.i18n.zhName}的教学资料` : `Teaching by ${site.author.name}`}
+>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">teaching</h1>
-      <p class="post-description">{site.pages.teaching.description}</p>
+      <h1 class="post-title">{zh ? '教学' : 'teaching'}</h1>
+      <p class="post-description">
+        {zh ? '课程资料、教学安排与相关资源。' : site.pages.teaching.description}
+      </p>
     </header>
 
     <article>
@@ -47,20 +54,22 @@ const timezone = site.teaching.timezone;
           <div class="post mt-4">
             <h2 class="mb-3">
               <IconCalendar style="font-size: 0.9em; margin-right: 0.4em;" />
-              Upcoming Events
+              {zh ? '近期活动' : 'Upcoming Events'}
             </h2>
             <button
               class="btn-calendar-toggle"
               id="calendar-toggle-btn"
               aria-expanded="false"
               aria-controls="calendar-container"
-              aria-label="Show calendar"
+              data-show={zh ? '显示日历' : 'Show Calendar'}
+              data-hide={zh ? '收起日历' : 'Hide Calendar'}
             >
-              Show Calendar
+              {zh ? '显示日历' : 'Show Calendar'}
             </button>
             <div id="calendar-container" style="display: none;">
               <iframe
                 id="calendar-iframe"
+                title={zh ? '教学日历' : 'Teaching calendar'}
                 data-calendar-id={calendarId}
                 data-timezone={timezone}
                 style="border: 0; width: 100%; height: 600px;"
@@ -75,12 +84,14 @@ const timezone = site.teaching.timezone;
       <!-- Courses grouped by year -->
       {
         all.length === 0 ? (
-          <p style="color: var(--global-text-color-light);">No teaching entries yet.</p>
+          <p style="color: var(--global-text-color-light);">
+            {zh ? '暂无教学记录。' : 'No teaching entries yet.'}
+          </p>
         ) : (
           <div class="courses">
             {years.map((year) => (
               <>
-                <h2 class="year">{year > 0 ? year : 'Other'}</h2>
+                <h2 class="year">{year > 0 ? year : zh ? '其他' : 'Other'}</h2>
                 <div class="course-list">
                   {byYear.get(year)!.map(({ entry: course, rendered: { Content } }) => (
                     <div class="course-item">
@@ -142,6 +153,7 @@ const timezone = site.teaching.timezone;
       const params = new URLSearchParams({
         src: calendarId,
         ctz: timezone,
+        hl: document.documentElement.lang,
         mode: 'WEEK',
         showTitle: '0',
         showPrint: '0',
@@ -155,9 +167,8 @@ const timezone = site.teaching.timezone;
     btn.addEventListener('click', () => {
       const isHidden = container!.style.display === 'none';
       container!.style.display = isHidden ? 'block' : 'none';
-      btn.textContent = isHidden ? 'Hide Calendar' : 'Show Calendar';
+      btn.textContent = (isHidden ? btn.dataset.hide : btn.dataset.show) ?? '';
       btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-      btn.setAttribute('aria-label', isHidden ? 'Hide calendar' : 'Show calendar');
       if (isHidden && iframe!.src === '') {
         iframe!.src = buildCalendarUrl();
       }

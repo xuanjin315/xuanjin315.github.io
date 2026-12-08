@@ -81,6 +81,15 @@ const posts = defineCollection({
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
+    zh: z
+      .object({
+        title: z.string(),
+        description: z.string().optional(),
+        category: z.string().optional(),
+        img_alt: z.string().optional(),
+        paragraphs: z.array(z.string()),
+      })
+      .optional(),
     title: z.string(),
     description: z.string().optional(),
     /** Thumbnail image path. */
@@ -159,6 +168,7 @@ const teaching = defineCollection({
 const announcements = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/announcements' }),
   schema: z.object({
+    zhText: z.string().optional(),
     date: z.coerce.date(),
     /** Pin this announcement to the top. */
     pinned: z.boolean().optional().default(false),

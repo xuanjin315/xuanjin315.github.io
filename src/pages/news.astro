@@ -1,8 +1,11 @@
 ---
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale } from '@utils/i18n';
 import { getCollection, render } from 'astro:content';
 
+const locale = getLocale(Astro.url.pathname);
+const chinese = locale === 'zh';
 const announcements = (await getCollection('announcements'))
   .filter((e) => !e.data.hidden)
   .sort((a, b) => {
@@ -15,18 +18,30 @@ const rendered = await Promise.all(
 );
 
 const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  d.toLocaleDateString(chinese ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: chinese ? 'long' : 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
-<Page title="News" description={`News and announcements from ${site.author.name}`}>
+<Page
+  title={chinese ? '动态' : 'News'}
+  description={chinese
+    ? `${site.i18n.zhName}的最新动态`
+    : `News and announcements from ${site.author.name}`}
+>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">news</h1>
+      <h1 class="post-title">{chinese ? '动态' : 'news'}</h1>
     </header>
     <article>
       {
         rendered.length === 0 ? (
-          <p style="color: var(--global-text-color-light);">No announcements yet.</p>
+          <p style="color: var(--global-text-color-light);">
+            {chinese ? '暂无动态。' : 'No announcements yet.'}
+          </p>
         ) : (
           <table style="width: 100%; border-collapse: collapse;">
             <tbody>
@@ -36,7 +51,7 @@ const formatDate = (d: Date) =>
                     {formatDate(item.data.date)}
                   </td>
                   <td style="padding: 0.5rem 0; font-size: 0.9rem; color: var(--global-text-color);">
-                    <Content />
+                    {chinese && item.data.zhText ? <p>{item.data.zhText}</p> : <Content />}
                   </td>
                 </tr>
               ))}

@@ -5,6 +5,8 @@ import IndexPage from '@layouts/IndexPage.astro';
 import type { CoauthorMap } from '@utils/authors';
 import { withBase } from '@utils/base';
 import { getAuthors, getTitle, getVenue, parseBibtex } from '@utils/bibtex';
+import { getLocale, localePath } from '@utils/i18n';
+import { publicationLabels } from '@utils/research-i18n';
 import yaml from 'js-yaml';
 
 import citationsRaw from '../../data/citations.yml?raw';
@@ -25,14 +27,19 @@ const showDimensions = entries.length > 0 && site.publications.badges.dimensions
 const maxAuthorLimit = site.publications.maxAuthorLimit;
 const showThumbnails = site.publications.thumbnails;
 const authorLastName = site.publications.authorLastName ?? site.author.name.split(' ').pop() ?? '';
-const { labels } = site.publications;
+const locale = getLocale(Astro.url.pathname);
+const chinese = locale === 'zh';
+const labels = publicationLabels(locale);
 const previewDir = withBase(site.publications.previewDir);
 const pdfDir = withBase(site.publications.pdfDir);
 const scholarUserId = site.socials.scholar_userid ?? '';
 const badges = site.publications.badges;
 ---
 
-<IndexPage title="Publications" description={`Publications by ${site.author.name}`}>
+<IndexPage
+  title={chinese ? '论文' : 'Publications'}
+  description={chinese ? `${site.i18n.zhName}的论文` : `Publications by ${site.author.name}`}
+>
   <!-- Highwire Press citation meta tags — required for Google Scholar indexing -->
   <Fragment slot="head">
     {
@@ -78,7 +85,7 @@ const badges = site.publications.badges;
             previewDir={previewDir}
             pdfDir={pdfDir}
             labels={labels}
-            detailBase={site.base}
+            detailBase={localePath('/', locale).replace(/\/$/, '')}
             coauthors={coauthors}
             citations={citations}
             scholarUserId={scholarUserId}

@@ -1,8 +1,10 @@
 ---
+import { blogLabels } from '@components/blog/labels';
 import PostCard from '@components/blog/PostCard.astro';
 import Pagination from '@components/Pagination.astro';
 import { site } from '@config/site';
 import PageLayout from '@layouts/Page.astro';
+import { getLocale, localePath } from '@utils/i18n';
 import { readingTime } from '@utils/reading-time';
 import { getCollection } from 'astro:content';
 
@@ -38,7 +40,6 @@ export async function getStaticPaths() {
 }
 
 const { posts, pinnedPosts, currentPage, totalPages } = Astro.props;
-const base = site.base;
 
 const displayTags = site.blog.displayTags;
 const displayCategories = site.blog.displayCategories;
@@ -54,13 +55,19 @@ for (const post of posts) {
   postsByYear.get(year)!.push(post);
 }
 const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const labels = blogLabels(locale);
 ---
 
-<PageLayout title={`Blog — Page ${currentPage}`} description={site.blog.description}>
+<PageLayout
+  title={zh ? `博客 · 第 ${currentPage} 页` : `Blog — Page ${currentPage}`}
+  description={labels.description}
+>
   <!-- Header bar -->
   <div class="header-bar">
-    <h1>{site.blog.name}</h1>
-    <h2>{site.blog.description}</h2>
+    <h1>{labels.name}</h1>
+    <h2>{labels.description}</h2>
   </div>
 
   <!-- Tag / category list + all-tags link -->
@@ -70,7 +77,8 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
         displayTags.map((tag, i) => (
           <>
             <li>
-              <IconHashtag /> <a href={`${base}/blog/tag/${tag}/`}>{tag}</a>
+              <IconHashtag />{' '}
+              <a href={localePath(`/blog/tag/${tag}/`, locale)}>{labels.topic(tag)}</a>
             </li>
             {i < displayTags.length - 1 && <p>&bull;</p>}
           </>
@@ -81,7 +89,8 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
         displayCategories.map((cat, i) => (
           <>
             <li>
-              <IconTag /> <a href={`${base}/blog/category/${cat}/`}>{cat}</a>
+              <IconTag />{' '}
+              <a href={localePath(`/blog/category/${cat}/`, locale)}>{labels.topic(cat)}</a>
             </li>
             {i < displayCategories.length - 1 && <p>&bull;</p>}
           </>
@@ -90,7 +99,7 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
       {(displayTags.length > 0 || displayCategories.length > 0) && <p>&bull;</p>}
       <li>
         <IconTags />{' '}
-        <a href={`${base}/blog/tags/`}>all tags</a>
+        <a href={localePath('/blog/tags/', locale)}>{labels.allTags}</a>
       </li>
     </ul>
   </div>
@@ -107,7 +116,7 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
               const year = post.data.date.getFullYear();
               return (
                 <div class="col mb-4">
-                  <a href={`${base}/blog/${post.id}/`}>
+                  <a href={localePath(`/blog/${post.id}/`, locale)}>
                     <div class="card hoverable">
                       <div class="row g-0">
                         <div class="col-md-12">
@@ -120,7 +129,7 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
                               <p class="card-text">{post.data.description}</p>
                             )}
                             <p class="post-meta">
-                              {mins} min read &nbsp;&middot;&nbsp;
+                              {labels.readingTime(mins)} &nbsp;&middot;&nbsp;
                               <span>
                                 <IconCalendar style="font-size:0.75rem;" /> {year}
                               </span>
@@ -145,7 +154,7 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
       <>
         <h2 class="year">
           <a
-            href={`${site.base}/blog/year/${year}/`}
+            href={localePath(`/blog/year/${year}/`, locale)}
             style="color: inherit; text-decoration: none;"
           >
             {year}
@@ -165,8 +174,12 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
   <Pagination
     currentPage={currentPage}
     totalPages={totalPages}
-    prevUrl={currentPage === 2 ? `${base}/blog/` : `${base}/blog/page/${currentPage - 1}/`}
-    nextUrl={currentPage < totalPages ? `${base}/blog/page/${currentPage + 1}/` : undefined}
-    basePath={`${base}/blog/`}
+    prevUrl={currentPage === 2
+      ? localePath('/blog/', locale)
+      : localePath(`/blog/page/${currentPage - 1}/`, locale)}
+    nextUrl={currentPage < totalPages
+      ? localePath(`/blog/page/${currentPage + 1}/`, locale)
+      : undefined}
+    basePath={localePath('/blog/', locale)}
   />
 </PageLayout>

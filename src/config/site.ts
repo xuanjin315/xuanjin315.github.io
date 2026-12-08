@@ -7,17 +7,18 @@
  */
 
 import { homepage } from './homepage';
+import { languages } from './languages';
 
 // ─── Navigation types (exported for use in Navbar.astro / SearchTrigger) ────
 
 /** A simple navigation link. */
-export type NavLeaf = { label: string; href: string };
+export type NavLeaf = { label: string; zhLabel?: string; href: string };
 
 /**
  * A dropdown group. `label` is the trigger text; `children` are the menu items.
  * Maximum supported depth is 2 levels (group → item). Do not nest further.
  */
-export type NavDropdown = { label: string; children: NavLeaf[] };
+export type NavDropdown = { label: string; zhLabel?: string; children: NavLeaf[] };
 
 /** A top-level nav entry — either a plain link or a dropdown group. */
 export type NavItem = NavLeaf | NavDropdown;
@@ -42,6 +43,7 @@ export const site = {
 
   /** Language code for the site. */
   lang: 'en',
+  i18n: languages,
 
   // ─── Author ────────────────────────────────────────────────────────────────
 
@@ -115,10 +117,10 @@ export const site = {
      * `href` values are relative to the site root (base is prepended automatically).
      */
     items: [
-      { label: 'About', href: '/' },
-      { label: 'Experience', href: '/experience/' },
-      { label: 'Publications', href: '/publications/' },
-      { label: 'Projects', href: '/projects/' },
+      { label: 'About', zhLabel: '关于我', href: '/' },
+      { label: 'Experience', zhLabel: '经历', href: '/experience/' },
+      { label: 'Publications', zhLabel: '论文', href: '/publications/' },
+      { label: 'Projects', zhLabel: '项目', href: '/projects/' },
     ] as NavItem[],
   },
 
@@ -131,6 +133,8 @@ export const site = {
      */
     text: `Powered by <a href="https://github.com/dadangnh/as-folio" target="_blank" rel="noopener noreferrer">as-folio</a>.
       Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.`,
+    zhText:
+      '使用 <a href="https://github.com/dadangnh/as-folio" target="_blank" rel="noopener noreferrer">as-folio</a> 构建，由 <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> 托管。',
     /** Show "Last updated" timestamp in footer. */
     lastUpdated: false,
     /** Path to impressum/legal page (EU GDPR). Leave undefined to hide. */

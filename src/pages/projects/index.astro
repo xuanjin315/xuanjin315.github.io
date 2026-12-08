@@ -2,8 +2,12 @@
 import ProjectCard from '@components/projects/ProjectCard.astro';
 import { site } from '@config/site';
 import IndexPage from '@layouts/IndexPage.astro';
+import { getLocale } from '@utils/i18n';
+import { projectCopy } from '@utils/research-i18n';
 import { getCollection } from 'astro:content';
 
+const locale = getLocale(Astro.url.pathname);
+const chinese = locale === 'zh';
 const projects = (await getCollection('projects')).sort(
   (a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999),
 );
@@ -19,16 +23,16 @@ for (const project of projects) {
 ---
 
 <IndexPage
-  title="Projects"
-  description={`Projects by ${site.author.name}`}
-  introduction={site.pages.projects.description}
+  title={chinese ? '项目' : 'Projects'}
+  description={chinese ? `${site.i18n.zhName}的项目` : `Projects by ${site.author.name}`}
+  introduction={chinese ? '研究方向与开源工具精选。' : site.pages.projects.description}
 >
   {
     projects.length === 0 && (
       <div class="index-band">
         <div class="page-container">
           <p class="index-cell" data-reveal>
-            No projects yet.
+            {chinese ? '暂无项目。' : 'No projects yet.'}
           </p>
         </div>
       </div>
@@ -43,7 +47,7 @@ for (const project of projects) {
               <span class="section-index" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              {category}
+              {projectCopy(entries[0], locale).category}
             </h2>
           )}
           <div class="project-list">

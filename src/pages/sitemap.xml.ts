@@ -15,6 +15,7 @@
 import { spawnSync } from 'node:child_process';
 
 import { site } from '@config/site';
+import { localePath } from '@utils/i18n';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 
@@ -105,6 +106,12 @@ export async function GET(_ctx: APIContext): Promise<Response> {
       priority: 0.7,
     },
     {
+      url: loc('/news/'),
+      lastmod: gitLastmod('src/content/announcements'),
+      changefreq: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: loc('/teaching/'),
       lastmod: gitLastmod('src/pages/teaching/index.astro'),
       changefreq: 'monthly',
@@ -151,7 +158,13 @@ export async function GET(_ctx: APIContext): Promise<Response> {
     priority: 0.7,
   }));
 
-  const allUrls = [...staticUrls, ...postUrls, ...projectUrls];
+  const englishUrls = [...staticUrls, ...postUrls, ...projectUrls];
+  const allUrls = site.i18n.enabled
+    ? englishUrls.flatMap((entry) => [
+        entry,
+        { ...entry, url: new URL(localePath(new URL(entry.url).pathname, 'zh'), siteUrl).href },
+      ])
+    : englishUrls;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

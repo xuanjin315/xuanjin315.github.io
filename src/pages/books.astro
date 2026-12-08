@@ -1,6 +1,7 @@
 ---
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
 import IconBookOpen from '~icons/fa-solid/book-open';
@@ -11,6 +12,7 @@ import IconPause from '~icons/fa-solid/pause';
 import IconRedo from '~icons/fa-solid/redo';
 import IconTimes from '~icons/fa-solid/times';
 
+const zh = getLocale(Astro.url.pathname) === 'zh';
 const allBooks = await getCollection('books');
 
 // Determine the display year for a book: prefer `started`, fall back to `finished`
@@ -37,13 +39,17 @@ function booksForYear(year: number) {
 
 // Status badge config
 const statusConfig: Record<string, { label: string; color: string; Icon: typeof IconBookOpen }> = {
-  reading: { label: 'reading', color: 'var(--global-theme-color)', Icon: IconBookOpen },
-  finished: { label: 'finished', color: '#4caf50', Icon: IconCheck },
-  queued: { label: 'queued', color: '#9e9e9e', Icon: IconClock },
-  paused: { label: 'paused', color: '#ff9800', Icon: IconPause },
-  abandoned: { label: 'abandoned', color: '#f44336', Icon: IconTimes },
-  interested: { label: 'interested', color: '#2196f3', Icon: IconEye },
-  reread: { label: 'reread', color: '#9c27b0', Icon: IconRedo },
+  reading: {
+    label: zh ? '在读' : 'reading',
+    color: 'var(--global-theme-color)',
+    Icon: IconBookOpen,
+  },
+  finished: { label: zh ? '已读' : 'finished', color: '#4caf50', Icon: IconCheck },
+  queued: { label: zh ? '待读' : 'queued', color: '#9e9e9e', Icon: IconClock },
+  paused: { label: zh ? '暂停阅读' : 'paused', color: '#ff9800', Icon: IconPause },
+  abandoned: { label: zh ? '未读完' : 'abandoned', color: '#f44336', Icon: IconTimes },
+  interested: { label: zh ? '想读' : 'interested', color: '#2196f3', Icon: IconEye },
+  reread: { label: zh ? '重读' : 'reread', color: '#9c27b0', Icon: IconRedo },
 };
 
 function coverUrl(book: (typeof allBooks)[number]): string {
@@ -61,19 +67,30 @@ function renderStars(stars: number | undefined): string {
 }
 ---
 
-<Page title="Books" description={`Bookshelf of ${site.author.name}`}>
+<Page
+  title={zh ? '书架' : 'Books'}
+  description={zh ? `${site.i18n.zhName}的书架` : `Bookshelf of ${site.author.name}`}
+>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">bookshelf</h1>
+      <h1 class="post-title">{zh ? '书架' : 'bookshelf'}</h1>
     </header>
 
     <article>
       <blockquote class="sagan-quote">
-        <p>"A book is proof that humans are capable of working magic."</p>
-        <footer>— Carl Sagan</footer>
+        <p>
+          {
+            zh
+              ? '“一本书便足以证明，人类也能施展魔法。”'
+              : '"A book is proof that humans are capable of working magic."'
+          }
+        </p>
+        <footer>— {zh ? '卡尔·萨根' : 'Carl Sagan'}</footer>
       </blockquote>
 
-      <h2 class="books-heading">Books that I am reading, have read, or will read</h2>
+      <h2 class="books-heading">
+        {zh ? '在读、读过和想读的书' : 'Books that I am reading, have read, or will read'}
+      </h2>
 
       {
         years.map((year) => (
@@ -91,7 +108,7 @@ function renderStars(stars: number | undefined): string {
                       {src ? (
                         <img
                           src={src}
-                          alt={`Cover of ${book.data.title}`}
+                          alt={zh ? `《${book.data.title}》封面` : `Cover of ${book.data.title}`}
                           loading="lazy"
                           width="120"
                           height="175"
@@ -119,7 +136,14 @@ function renderStars(stars: number | undefined): string {
                       <span class="book-title">{book.data.title}</span>
                       <span class="book-author">{book.data.author}</span>
                       {stars && (
-                        <span class="book-stars" aria-label={`${book.data.stars} out of 5 stars`}>
+                        <span
+                          class="book-stars"
+                          aria-label={
+                            zh
+                              ? `评分 ${book.data.stars} 星，满分 5 星`
+                              : `${book.data.stars} out of 5 stars`
+                          }
+                        >
                           {stars}
                         </span>
                       )}
@@ -135,7 +159,7 @@ function renderStars(stars: number | undefined): string {
       {
         booksWithoutYear.length > 0 && (
           <section class="year-section">
-            <h3 class="year-label">to read</h3>
+            <h3 class="year-label">{zh ? '待读' : 'to read'}</h3>
             <div class="books-grid">
               {booksWithoutYear
                 .sort((a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999))
@@ -150,7 +174,7 @@ function renderStars(stars: number | undefined): string {
                         {src ? (
                           <img
                             src={src}
-                            alt={`Cover of ${book.data.title}`}
+                            alt={zh ? `《${book.data.title}》封面` : `Cover of ${book.data.title}`}
                             loading="lazy"
                             class="cover-img"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
@@ -176,7 +200,14 @@ function renderStars(stars: number | undefined): string {
                         <span class="book-title">{book.data.title}</span>
                         <span class="book-author">{book.data.author}</span>
                         {stars && (
-                          <span class="book-stars" aria-label={`${book.data.stars} out of 5 stars`}>
+                          <span
+                            class="book-stars"
+                            aria-label={
+                              zh
+                                ? `评分 ${book.data.stars} 星，满分 5 星`
+                                : `${book.data.stars} out of 5 stars`
+                            }
+                          >
                             {stars}
                           </span>
                         )}
@@ -189,7 +220,13 @@ function renderStars(stars: number | undefined): string {
         )
       }
 
-      {allBooks.length === 0 && <p style="color: var(--global-text-color-light);">No books yet.</p>}
+      {
+        allBooks.length === 0 && (
+          <p style="color: var(--global-text-color-light);">
+            {zh ? '暂无书目。' : 'No books yet.'}
+          </p>
+        )
+      }
     </article>
   </div>
 </Page>

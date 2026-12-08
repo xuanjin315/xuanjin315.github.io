@@ -1,8 +1,10 @@
 ---
+import { blogLabels } from '@components/blog/labels';
 import PostCard from '@components/blog/PostCard.astro';
 import Pagination from '@components/Pagination.astro';
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale, localePath } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -29,17 +31,22 @@ export async function getStaticPaths() {
 
 const { category } = Astro.params;
 const { posts, currentPage, totalPages } = Astro.props;
-const base = site.base;
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const labels = blogLabels(locale);
 ---
 
-<Page title={`Category: ${category}`} description={`Posts in category "${category}"`}>
+<Page
+  title={zh ? `分类：${labels.topic(category)}` : `Category: ${category}`}
+  description={zh ? `「${labels.topic(category)}」分类下的文章` : `Posts in category "${category}"`}
+>
   <div class="mb-6">
     <a
-      href={`${base}/blog/`}
+      href={localePath('/blog/', locale)}
       class="text-sm"
       style="color: var(--global-theme-color); text-decoration: none;"
     >
-      &larr; All posts
+      &larr; {labels.allPosts}
     </a>
   </div>
 
@@ -47,18 +54,20 @@ const base = site.base;
     class="mb-6 text-3xl font-bold"
     style="color: var(--global-text-color); font-family: var(--font-sans);"
   >
-    Category:
+    {zh ? '文章分类' : 'Category:'}
     <span
       class="badge-abbr ml-2"
       style="background-color: var(--global-text-color-light); color: var(--global-hover-text-color);"
     >
-      {category}
+      {labels.topic(category)}
     </span>
   </h1>
 
   {
     posts.length === 0 ? (
-      <p style="color: var(--global-text-color-light);">No posts found for this category.</p>
+      <p style="color: var(--global-text-color-light);">
+        {zh ? '这个分类下暂无文章。' : 'No posts found for this category.'}
+      </p>
     ) : (
       <ul class="post-list">
         {posts.map((post) => (
@@ -74,7 +83,7 @@ const base = site.base;
     currentPage={currentPage}
     totalPages={totalPages}
     prevUrl={undefined}
-    nextUrl={totalPages > 1 ? `${base}/blog/category/${category}/page/2/` : undefined}
-    basePath={`${base}/blog/category/${category}/`}
+    nextUrl={totalPages > 1 ? localePath(`/blog/category/${category}/page/2/`, locale) : undefined}
+    basePath={localePath(`/blog/category/${category}/`, locale)}
   />
 </Page>

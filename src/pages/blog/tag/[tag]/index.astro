@@ -1,8 +1,10 @@
 ---
+import { blogLabels } from '@components/blog/labels';
 import PostCard from '@components/blog/PostCard.astro';
 import Pagination from '@components/Pagination.astro';
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale, localePath } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -29,25 +31,30 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { posts, currentPage, totalPages } = Astro.props;
-const base = site.base;
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const labels = blogLabels(locale);
 ---
 
-<Page title={`Tag: ${tag}`} description={`Posts tagged "${tag}"`}>
+<Page
+  title={zh ? `标签：${labels.topic(tag)}` : `Tag: ${tag}`}
+  description={zh ? `带有「${labels.topic(tag)}」标签的文章` : `Posts tagged "${tag}"`}
+>
   <div class="mb-6 flex flex-wrap items-center gap-3">
     <a
-      href={`${base}/blog/`}
+      href={localePath('/blog/', locale)}
       class="text-sm"
       style="color: var(--global-theme-color); text-decoration: none;"
     >
-      &larr; All posts
+      &larr; {labels.allPosts}
     </a>
     <span style="color: var(--global-divider-color);">&middot;</span>
     <a
-      href={`${base}/blog/tags/`}
+      href={localePath('/blog/tags/', locale)}
       class="text-sm"
       style="color: var(--global-theme-color); text-decoration: none;"
     >
-      Tag cloud
+      {labels.tagCloud}
     </a>
   </div>
 
@@ -55,18 +62,20 @@ const base = site.base;
     class="mb-6 text-3xl font-bold"
     style="color: var(--global-text-color); font-family: var(--font-sans);"
   >
-    Posts tagged
+    {zh ? '文章标签' : 'Posts tagged'}
     <span
       class="badge-abbr ml-2"
       style="background-color: var(--global-theme-color); color: var(--global-hover-text-color);"
     >
-      {tag}
+      {labels.topic(tag)}
     </span>
   </h1>
 
   {
     posts.length === 0 ? (
-      <p style="color: var(--global-text-color-light);">No posts found for this tag.</p>
+      <p style="color: var(--global-text-color-light);">
+        {zh ? '这个标签下暂无文章。' : 'No posts found for this tag.'}
+      </p>
     ) : (
       <ul class="post-list">
         {posts.map((post) => (
@@ -82,7 +91,7 @@ const base = site.base;
     currentPage={currentPage}
     totalPages={totalPages}
     prevUrl={undefined}
-    nextUrl={totalPages > 1 ? `${base}/blog/tag/${tag}/page/2/` : undefined}
-    basePath={`${base}/blog/tag/${tag}/`}
+    nextUrl={totalPages > 1 ? localePath(`/blog/tag/${tag}/page/2/`, locale) : undefined}
+    basePath={localePath(`/blog/tag/${tag}/`, locale)}
   />
 </Page>

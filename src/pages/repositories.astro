@@ -1,10 +1,12 @@
 ---
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale } from '@utils/i18n';
 import yaml from 'js-yaml';
 
 import reposRaw from '../data/repositories.yml?raw';
 
+const zh = getLocale(Astro.url.pathname) === 'zh';
 const reposData = yaml.load(reposRaw) as {
   github_users?: string[];
   github_repos?: string[];
@@ -16,19 +18,24 @@ const repos: string[] = reposData.github_repos ?? [];
 const maxLines = reposData.repo_description_lines_max ?? 2;
 ---
 
-<Page title="Repositories" description={`GitHub repositories`}>
+<Page
+  title={zh ? '代码仓库' : 'Repositories'}
+  description={zh ? 'GitHub 代码仓库' : 'GitHub repositories'}
+>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">repositories</h1>
+      <h1 class="post-title">{zh ? '代码仓库' : 'repositories'}</h1>
       <p class="post-description">
-        Edit <code>src/data/repositories.yml</code> to configure GitHub users and repositories.
+        {zh ? '编辑' : 'Edit'}
+        <code>src/data/repositories.yml</code>
+        {zh ? '可配置 GitHub 用户和代码仓库。' : 'to configure GitHub users and repositories.'}
       </p>
     </header>
     <article>
       {
         site.repositories.githubUsers && users.length > 0 && (
           <>
-            <h2 class="section-heading">GitHub users</h2>
+            <h2 class="section-heading">{zh ? 'GitHub 用户' : 'GitHub users'}</h2>
             <div class="repo-grid">
               {users.map((username) => (
                 <div class="repo-card">
@@ -39,8 +46,8 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                   >
                     <img
                       class="only-light"
-                      alt={`GitHub stats for ${username}`}
-                      src={`https://github-readme-stats.vercel.app/api/?username=${username}&theme=${site.repositories.themeLight}&show_icons=true`}
+                      alt={zh ? `${username} 的 GitHub 统计` : `GitHub stats for ${username}`}
+                      src={`https://github-readme-stats.vercel.app/api/?username=${username}&theme=${site.repositories.themeLight}&show_icons=true${zh ? '&locale=cn' : ''}`}
                       loading="lazy"
                       width="495"
                       height="195"
@@ -48,8 +55,8 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                     />
                     <img
                       class="only-dark"
-                      alt={`GitHub stats for ${username}`}
-                      src={`https://github-readme-stats.vercel.app/api/?username=${username}&theme=${site.repositories.themeDark}&show_icons=true`}
+                      alt={zh ? `${username} 的 GitHub 统计` : `GitHub stats for ${username}`}
+                      src={`https://github-readme-stats.vercel.app/api/?username=${username}&theme=${site.repositories.themeDark}&show_icons=true${zh ? '&locale=cn' : ''}`}
                       loading="lazy"
                       width="495"
                       height="195"
@@ -57,7 +64,7 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                     />
                   </a>
                   <div class="repo-card-placeholder" aria-hidden="true">
-                    <span>Stats temporarily unavailable</span>
+                    <span>{zh ? '暂时无法显示统计数据' : 'Stats temporarily unavailable'}</span>
                   </div>
                 </div>
               ))}
@@ -78,7 +85,11 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                         >
                           <img
                             class="only-light"
-                            alt={`GitHub achievements for ${username}`}
+                            alt={
+                              zh
+                                ? `${username} 的 GitHub 成就`
+                                : `GitHub achievements for ${username}`
+                            }
                             src={`https://github-profile-trophy.vercel.app/?username=${username}&theme=${site.repositories.trophyThemeLight}`}
                             loading="lazy"
                             width="800"
@@ -87,7 +98,11 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                           />
                           <img
                             class="only-dark"
-                            alt={`GitHub achievements for ${username}`}
+                            alt={
+                              zh
+                                ? `${username} 的 GitHub 成就`
+                                : `GitHub achievements for ${username}`
+                            }
                             src={`https://github-profile-trophy.vercel.app/?username=${username}&theme=${site.repositories.trophyThemeDark}`}
                             loading="lazy"
                             width="800"
@@ -96,7 +111,9 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                           />
                         </a>
                         <div class="repo-card-placeholder" aria-hidden="true">
-                          <span>Trophies temporarily unavailable</span>
+                          <span>
+                            {zh ? '暂时无法显示成就徽章' : 'Trophies temporarily unavailable'}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -112,7 +129,7 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
         site.repositories.githubRepos && repos.length > 0 && (
           <>
             <div class="divider" />
-            <h2 class="section-heading">GitHub repositories</h2>
+            <h2 class="section-heading">{zh ? 'GitHub 代码仓库' : 'GitHub repositories'}</h2>
             <div class="repo-grid">
               {repos.map((repo) => {
                 const [owner, repoName] = repo.split('/');
@@ -126,8 +143,8 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                     >
                       <img
                         class="only-light"
-                        alt={`GitHub repository ${repo}`}
-                        src={`https://github-readme-stats.vercel.app/api/pin/?username=${owner}&repo=${repoName}&theme=${site.repositories.themeLight}&show_owner=${showOwner}&description_lines_count=${maxLines}`}
+                        alt={zh ? `GitHub 代码仓库 ${repo}` : `GitHub repository ${repo}`}
+                        src={`https://github-readme-stats.vercel.app/api/pin/?username=${owner}&repo=${repoName}&theme=${site.repositories.themeLight}&show_owner=${showOwner}&description_lines_count=${maxLines}${zh ? '&locale=cn' : ''}`}
                         loading="lazy"
                         width="400"
                         height="150"
@@ -135,8 +152,8 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                       />
                       <img
                         class="only-dark"
-                        alt={`GitHub repository ${repo}`}
-                        src={`https://github-readme-stats.vercel.app/api/pin/?username=${owner}&repo=${repoName}&theme=${site.repositories.themeDark}&show_owner=${showOwner}&description_lines_count=${maxLines}`}
+                        alt={zh ? `GitHub 代码仓库 ${repo}` : `GitHub repository ${repo}`}
+                        src={`https://github-readme-stats.vercel.app/api/pin/?username=${owner}&repo=${repoName}&theme=${site.repositories.themeDark}&show_owner=${showOwner}&description_lines_count=${maxLines}${zh ? '&locale=cn' : ''}`}
                         loading="lazy"
                         width="400"
                         height="150"
@@ -144,7 +161,9 @@ const maxLines = reposData.repo_description_lines_max ?? 2;
                       />
                     </a>
                     <div class="repo-card-placeholder" aria-hidden="true">
-                      <span>Repository card temporarily unavailable</span>
+                      <span>
+                        {zh ? '暂时无法显示仓库信息' : 'Repository card temporarily unavailable'}
+                      </span>
                     </div>
                   </div>
                 );

@@ -4,6 +4,8 @@ import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
 import { withBase } from '@utils/base';
 import { getAuthors, getTitle, getVenue, getYear, parseBibtex } from '@utils/bibtex';
+import { getLocale, localePath } from '@utils/i18n';
+import { projectCopy } from '@utils/research-i18n';
 import { getCollection, render } from 'astro:content';
 
 import bibRaw from '../../data/papers.bib?raw';
@@ -17,19 +19,12 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
+const chinese = locale === 'zh';
+const { title, description, img_alt, paragraphs } = projectCopy(project, locale);
 const { Content } = await render(project);
 
-const {
-  title,
-  description,
-  img,
-  img_alt,
-  url,
-  github,
-  giscus_comments,
-  related_publications,
-  redirect,
-} = project.data;
+const { img, url, github, giscus_comments, related_publications, redirect } = project.data;
 
 // If this project has a redirect, forward immediately
 if (redirect) {
@@ -54,8 +49,10 @@ const relatedEntries =
 <Page title={title} description={description} image={ogImagePath}>
   <div class="post">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="breadcrumb-nav">
-      <a href={`${site.base}/projects/`} class="breadcrumb-link">← Projects</a>
+    <nav aria-label={chinese ? '面包屑导航' : 'Breadcrumb'} class="breadcrumb-nav">
+      <a href={localePath('/projects/', locale)} class="breadcrumb-link"
+        >← {chinese ? '项目' : 'Projects'}</a
+      >
     </nav>
 
     <!-- Page header -->
@@ -110,7 +107,7 @@ const relatedEntries =
                   <polyline points="15 3 21 3 21 9" />
                   <line x1="10" y1="14" x2="21" y2="3" />
                 </svg>
-                Website
+                {chinese ? '网站' : 'Website'}
               </a>
             )}
           </div>
@@ -135,7 +132,7 @@ const relatedEntries =
 
       <!-- Body content -->
       <div class="prose" id="project-content" data-reveal>
-        <Content />
+        {paragraphs ? paragraphs.map((paragraph) => <p>{paragraph}</p>) : <Content />}
       </div>
     </article>
 
@@ -143,7 +140,7 @@ const relatedEntries =
     {
       relatedEntries.length > 0 && (
         <div class="references-section">
-          <h2>References</h2>
+          <h2>{chinese ? '参考文献' : 'References'}</h2>
           <div class="publications">
             <ol class="bibliography">
               {relatedEntries.map(

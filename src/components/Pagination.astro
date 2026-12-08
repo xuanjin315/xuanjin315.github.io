@@ -1,4 +1,5 @@
 ---
+import { getLocale } from '@utils/i18n';
 interface Props {
   /** URL of the previous page (undefined if on first page). */
   prevUrl?: string;
@@ -28,6 +29,7 @@ function buildPageList(current: number, total: number): (number | '...')[] {
   return pages;
 }
 
+const zh = getLocale(Astro.url.pathname) === 'zh';
 const pageList = buildPageList(currentPage, totalPages);
 
 function pageUrl(n: number): string {
@@ -35,13 +37,16 @@ function pageUrl(n: number): string {
 }
 ---
 
-<nav aria-label="Pagination" class="mt-8 flex flex-wrap items-center justify-center gap-1">
+<nav
+  aria-label={zh ? '分页导航' : 'Pagination'}
+  class="mt-8 flex flex-wrap items-center justify-center gap-1"
+>
   <!-- Previous -->
   {
     prevUrl ? (
       <a
         href={prevUrl}
-        aria-label="Previous page"
+        aria-label={zh ? '上一页' : 'Previous page'}
         class="pagination-btn"
         style="padding: 0.35rem 0.65rem; border-radius: 4px; text-decoration: none; color: var(--global-text-color); border: 1px solid var(--global-divider-color);"
       >
@@ -65,7 +70,7 @@ function pageUrl(n: number): string {
       ) : (
         <a
           href={pageUrl(p as number)}
-          aria-label={`Page ${p}`}
+          aria-label={zh ? `第 ${p} 页` : `Page ${p}`}
           aria-current={p === currentPage ? 'page' : undefined}
           class="pagination-btn"
           style={`padding: 0.35rem 0.65rem; border-radius: 4px; text-decoration: none; border: 1px solid ${p === currentPage ? 'var(--global-theme-color)' : 'var(--global-divider-color)'}; color: ${p === currentPage ? 'var(--global-hover-text-color)' : 'var(--global-text-color)'}; background-color: ${p === currentPage ? 'var(--global-theme-color)' : 'transparent'};`}
@@ -81,7 +86,7 @@ function pageUrl(n: number): string {
     nextUrl ? (
       <a
         href={nextUrl}
-        aria-label="Next page"
+        aria-label={zh ? '下一页' : 'Next page'}
         class="pagination-btn"
         style="padding: 0.35rem 0.65rem; border-radius: 4px; text-decoration: none; color: var(--global-text-color); border: 1px solid var(--global-divider-color);"
       >

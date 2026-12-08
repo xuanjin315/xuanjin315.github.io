@@ -1,6 +1,8 @@
+import type { Locale } from '@utils/i18n';
 import yaml from 'js-yaml';
 
 import rawExperience from './experience.yml?raw';
+import rawExperienceZh from './experience.zh.yml?raw';
 
 interface ExperienceEntry {
   title: string;
@@ -21,4 +23,11 @@ interface ExperienceData {
   capabilities: { group: string; items: string[] }[];
 }
 
-export const experience = yaml.load(rawExperience) as ExperienceData;
+const experiences = {
+  en: yaml.load(rawExperience) as ExperienceData,
+  zh: yaml.load(rawExperienceZh) as ExperienceData,
+};
+
+export function getExperience(locale: Locale): ExperienceData {
+  return experiences[locale];
+}

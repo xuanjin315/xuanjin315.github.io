@@ -1,8 +1,10 @@
 ---
+import { blogLabels } from '@components/blog/labels';
 import PostCard from '@components/blog/PostCard.astro';
 import Pagination from '@components/Pagination.astro';
 import { site } from '@config/site';
 import PageLayout from '@layouts/Page.astro';
+import { getLocale, localePath } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -31,18 +33,24 @@ export async function getStaticPaths() {
 }
 
 const { year, posts, currentPage, totalPages } = Astro.props;
-const base = site.base;
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const labels = blogLabels(locale);
 ---
 
 <PageLayout
-  title={`Blog — ${year} — Page ${currentPage}`}
-  description={`Posts from ${year}, page ${currentPage}`}
+  title={zh ? `博客 · ${year} 年 · 第 ${currentPage} 页` : `Blog — ${year} — Page ${currentPage}`}
+  description={zh
+    ? `${year} 年的文章，第 ${currentPage} 页`
+    : `Posts from ${year}, page ${currentPage}`}
 >
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">{year}</h1>
+      <h1 class="post-title">{zh ? `${year} 年` : year}</h1>
       <p>
-        <a href={`${base}/blog/`} style="color: var(--global-theme-color);">← Back to blog</a>
+        <a href={localePath('/blog/', locale)} style="color: var(--global-theme-color);"
+          >← {labels.back}</a
+        >
       </p>
     </header>
     <ul class="post-list">
@@ -58,12 +66,12 @@ const base = site.base;
       currentPage={currentPage}
       totalPages={totalPages}
       prevUrl={currentPage === 2
-        ? `${base}/blog/year/${year}/`
-        : `${base}/blog/year/${year}/page/${currentPage - 1}/`}
+        ? localePath(`/blog/year/${year}/`, locale)
+        : localePath(`/blog/year/${year}/page/${currentPage - 1}/`, locale)}
       nextUrl={currentPage < totalPages
-        ? `${base}/blog/year/${year}/page/${currentPage + 1}/`
+        ? localePath(`/blog/year/${year}/page/${currentPage + 1}/`, locale)
         : undefined}
-      basePath={`${base}/blog/year/${year}/`}
+      basePath={localePath(`/blog/year/${year}/`, locale)}
     />
   </div>
 </PageLayout>

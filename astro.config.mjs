@@ -5,10 +5,29 @@ import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { globSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import rehypeExternalLinks from 'rehype-external-links';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import Icons from 'unplugin-icons/vite';
+
+import { languages } from './src/config/languages.ts';
+
+// Reuse the page templates and their getStaticPaths, including pagination and project slugs.
+const chinesePages = {
+  name: 'chinese-pages',
+  hooks: {
+    'astro:config:setup'({ injectRoute }) {
+      if (!languages.enabled) return;
+      const pages = fileURLToPath(new URL('./src/pages/', import.meta.url));
+      for (const file of globSync('**/*.astro', { cwd: pages })) {
+        const route = `/${file}`.replace(/\.astro$/, '').replace(/\/index$/, '');
+        injectRoute({ pattern: `/zh${route}`, entrypoint: `./src/pages/${file}` });
+      }
+    },
+  },
+};
 
 /**
  * Remark plugin: rewrite root-relative src/href inside raw HTML blocks in .md files.
@@ -87,6 +106,7 @@ export default defineConfig({
     ],
   },
   integrations: [
+    chinesePages,
     react(),
     mdx(),
     partytown({

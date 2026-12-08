@@ -1,0 +1,53 @@
+education:
+  - title: 上海纽约大学
+    role: 计算机科学本科（理学学士）
+    location: 中国上海
+    period: 2025 年至今
+    summary: 主要学习机器学习、自然语言处理与计算系统，预计于 2029 年毕业。
+    coursework: []
+    honors: []
+
+research:
+  - title: 本科研究：自然语言处理与模型可解释性
+    role: 本科生研究者
+    location: 中国上海
+    period: 2026 年夏季至今
+    summary: 研究大语言模型的内部表征、回答的忠实性，以及推理阶段的干预方法。
+    highlights:
+      - 分析 Transformer 如何在上下文提供的证据与模型参数中存储的知识之间做出取舍。
+      - 使用 PyTorch 搭建评估和探针分析流程，用于比较多个开放权重的大语言模型。
+
+leadership:
+  - title: 上海纽约大学机器人社团
+    role: 社长
+    location: 中国上海
+    period: 2026 年至今
+    summary: 带领学生工程团队开展机器人竞赛项目，负责技术成员招募与项目推进。
+    highlights:
+      - 协调感知、控制和嵌入式系统各组的工作。
+  - title: RoboMaster 机器人战队
+    role: 强化学习开发成员
+    location: 中国上海
+    period: 2025 至 2026 年
+    summary: 将强化学习用于机器人竞赛中的自主控制任务。
+    highlights:
+      - 实现并训练强化学习控制策略，在仿真和硬件联调中评估策略表现。
+
+capabilities:
+  - group: 研究方向
+    items:
+      - 机制可解释性
+      - 大语言模型的事实性与幻觉
+      - 知识冲突
+      - 针对激活值的因果干预
+  - group: 系统与工程
+    items:
+      - Python
+      - PyTorch
+      - Hugging Face Transformers
+      - 强化学习
+      - 多 GPU 评估
+  - group: 语言
+    items:
+      - 英语
+      - 汉语普通话

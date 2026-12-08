@@ -1,6 +1,7 @@
 ---
-import { site } from '@config/site';
+import { blogLabels } from '@components/blog/labels';
 import { withBase } from '@utils/base';
+import { getLocale, localePath } from '@utils/i18n';
 import { readingTime } from '@utils/reading-time';
 import type { CollectionEntry } from 'astro:content';
 
@@ -34,6 +35,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const locale = getLocale(Astro.url.pathname);
+const labels = blogLabels(locale);
 
 const isExternal = 'external' in post && post.external === true;
 
@@ -46,13 +49,13 @@ const categories = post.data.categories ?? [];
 const thumbnail = (post.data as { image?: string }).image;
 const thumbnailSrc = thumbnail ? withBase(thumbnail) : undefined;
 
-const href = isExternal ? (post as ExternalPost).url : `${site.base}/blog/${post.id}/`;
+const href = isExternal ? (post as ExternalPost).url : localePath(`/blog/${post.id}/`, locale);
 
 const minutes =
   !isExternal && (post as LocalPost).body ? readingTime((post as LocalPost).body!) : undefined;
 
 const d = date instanceof Date ? date : new Date(date);
-const formattedDate = d.toLocaleDateString('en-US', {
+const formattedDate = d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -78,29 +81,29 @@ const year = d.getFullYear();
         </h3>
         {description && <p>{description}</p>}
         <p class="post-meta">
-          {minutes && <>{minutes} min read &nbsp;&middot;&nbsp; </>}
+          {minutes && <>{labels.readingTime(minutes)} &nbsp;&middot;&nbsp; </>}
           <time datetime={d.toISOString()}>{formattedDate}</time>
         </p>
         <p class="post-tags">
-          <a href={`${site.base}/blog/`}>
+          <a href={localePath('/blog/', locale)}>
             <IconCalendar />
             &nbsp;{year}
           </a>
           {tags.map((tag) => (
             <>
               &nbsp;&middot;&nbsp;
-              <a href={`${site.base}/blog/tag/${tag}/`}>
+              <a href={localePath(`/blog/tag/${tag}/`, locale)}>
                 <IconHashtag />
-                &nbsp;{tag}
+                &nbsp;{labels.topic(tag)}
               </a>
             </>
           ))}
           {categories.map((cat) => (
             <>
               &nbsp;&middot;&nbsp;
-              <a href={`${site.base}/blog/category/${cat}/`}>
+              <a href={localePath(`/blog/category/${cat}/`, locale)}>
                 <IconTag />
-                &nbsp;{cat}
+                &nbsp;{labels.topic(cat)}
               </a>
             </>
           ))}
@@ -133,29 +136,29 @@ const year = d.getFullYear();
       </h3>
       {description && <p>{description}</p>}
       <p class="post-meta">
-        {minutes && <>{minutes} min read &nbsp;&middot;&nbsp; </>}
+        {minutes && <>{labels.readingTime(minutes)} &nbsp;&middot;&nbsp; </>}
         <time datetime={d.toISOString()}>{formattedDate}</time>
       </p>
       <p class="post-tags">
-        <a href={`${site.base}/blog/`}>
+        <a href={localePath('/blog/', locale)}>
           <IconCalendar />
           &nbsp;{year}
         </a>
         {tags.map((tag) => (
           <>
             &nbsp;&middot;&nbsp;
-            <a href={`${site.base}/blog/tag/${tag}/`}>
+            <a href={localePath(`/blog/tag/${tag}/`, locale)}>
               <IconHashtag />
-              &nbsp;{tag}
+              &nbsp;{labels.topic(tag)}
             </a>
           </>
         ))}
         {categories.map((cat) => (
           <>
             &nbsp;&middot;&nbsp;
-            <a href={`${site.base}/blog/category/${cat}/`}>
+            <a href={localePath(`/blog/category/${cat}/`, locale)}>
               <IconTag />
-              &nbsp;{cat}
+              &nbsp;{labels.topic(cat)}
             </a>
           </>
         ))}

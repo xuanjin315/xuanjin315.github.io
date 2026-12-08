@@ -1,9 +1,12 @@
 ---
-import { site } from '@config/site';
 import Base from '@layouts/Base.astro';
+import { getLocale, localePath } from '@utils/i18n';
+
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
 ---
 
-<Base title="404 — Page Not Found" noindex>
+<Base title={zh ? '404 — 找不到页面' : '404 — Page Not Found'} noindex>
   <div class="page-container py-16 text-center" style="min-height: calc(100vh - 57px - 4rem);">
     <h1
       class="mb-4 text-8xl font-bold"
@@ -11,15 +14,21 @@ import Base from '@layouts/Base.astro';
     >
       404
     </h1>
-    <p class="mb-2 text-xl" style="color: var(--global-text-color);">Page not found</p>
+    <p class="mb-2 text-xl" style="color: var(--global-text-color);">
+      {zh ? '找不到页面' : 'Page not found'}
+    </p>
     <p class="mb-8 text-sm" style="color: var(--global-text-color-light);">
-      The page you were looking for doesn't exist or has been moved.
+      {
+        zh
+          ? '你要访问的页面不存在，或已移至其他位置。'
+          : "The page you were looking for doesn't exist or has been moved."
+      }
     </p>
     <a
-      href={`${site.base}/`}
+      href={localePath('/', locale)}
       style="color: var(--global-theme-color); text-decoration: none; font-weight: 500;"
     >
-      &larr; Go back home
+      &larr; {zh ? '返回首页' : 'Go back home'}
     </a>
   </div>
 </Base>

@@ -1,8 +1,10 @@
 ---
+import { blogLabels } from '@components/blog/labels';
 import PostCard from '@components/blog/PostCard.astro';
 import Pagination from '@components/Pagination.astro';
 import { site } from '@config/site';
 import PageLayout from '@layouts/Page.astro';
+import { getLocale, localePath } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -32,28 +34,34 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { posts, currentPage, totalPages } = Astro.props;
-const base = site.base;
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const labels = blogLabels(locale);
 ---
 
 <PageLayout
-  title={`Tag: ${tag} — Page ${currentPage}`}
-  description={`Posts tagged "${tag}", page ${currentPage}`}
+  title={zh
+    ? `标签：${labels.topic(tag)} · 第 ${currentPage} 页`
+    : `Tag: ${tag} — Page ${currentPage}`}
+  description={zh
+    ? `带有「${labels.topic(tag)}」标签的文章，第 ${currentPage} 页`
+    : `Posts tagged "${tag}", page ${currentPage}`}
 >
   <div class="mb-6 flex flex-wrap items-center gap-3">
     <a
-      href={`${base}/blog/`}
+      href={localePath('/blog/', locale)}
       class="text-sm"
       style="color: var(--global-theme-color); text-decoration: none;"
     >
-      &larr; All posts
+      &larr; {labels.allPosts}
     </a>
     <span style="color: var(--global-divider-color);">&middot;</span>
     <a
-      href={`${base}/blog/tags/`}
+      href={localePath('/blog/tags/', locale)}
       class="text-sm"
       style="color: var(--global-theme-color); text-decoration: none;"
     >
-      Tag cloud
+      {labels.tagCloud}
     </a>
   </div>
 
@@ -61,12 +69,12 @@ const base = site.base;
     class="mb-6 text-3xl font-bold"
     style="color: var(--global-text-color); font-family: var(--font-sans);"
   >
-    Posts tagged
+    {zh ? '文章标签' : 'Posts tagged'}
     <span
       class="badge-abbr ml-2"
       style="background-color: var(--global-theme-color); color: var(--global-hover-text-color);"
     >
-      {tag}
+      {labels.topic(tag)}
     </span>
   </h1>
 
@@ -84,11 +92,11 @@ const base = site.base;
     currentPage={currentPage}
     totalPages={totalPages}
     prevUrl={currentPage === 2
-      ? `${base}/blog/tag/${tag}/`
-      : `${base}/blog/tag/${tag}/page/${currentPage - 1}/`}
+      ? localePath(`/blog/tag/${tag}/`, locale)
+      : localePath(`/blog/tag/${tag}/page/${currentPage - 1}/`, locale)}
     nextUrl={currentPage < totalPages
-      ? `${base}/blog/tag/${tag}/page/${currentPage + 1}/`
+      ? localePath(`/blog/tag/${tag}/page/${currentPage + 1}/`, locale)
       : undefined}
-    basePath={`${base}/blog/tag/${tag}/`}
+    basePath={localePath(`/blog/tag/${tag}/`, locale)}
   />
 </PageLayout>

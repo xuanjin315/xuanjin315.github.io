@@ -1,16 +1,36 @@
 ---
 import { site } from '@config/site';
-import { experience } from '@data/experience';
+import { getExperience } from '@data/experience';
 import IndexPage from '@layouts/IndexPage.astro';
+import { getLocale } from '@utils/i18n';
 
-const { title, description, labels } = site.pages.experience;
+const locale = getLocale(Astro.url.pathname);
+const experience = getExperience(locale);
+const { title, description, labels } =
+  locale === 'zh'
+    ? {
+        title: '经历',
+        description: `${site.i18n.zhName}的教育背景、研究经历与机器人团队经历。`,
+        labels: {
+          education: '教育背景',
+          research: '研究经历',
+          leadership: '机器人团队经历',
+          capabilities: '研究方向与技能',
+          coursework: '相关课程',
+          honors: '荣誉',
+        },
+      }
+    : {
+        ...site.pages.experience,
+        description: `${site.pages.experience.description} of ${site.author.name}`,
+      };
 const activitySections = [
   { id: 'research', index: '02', title: labels.research, entries: experience.research },
   { id: 'leadership', index: '03', title: labels.leadership, entries: experience.leadership },
 ];
 ---
 
-<IndexPage title={title} description={`${description} of ${site.author.name}`}>
+<IndexPage title={title} description={description}>
   <section class="index-band" aria-labelledby="education">
     <div class="page-container index-columns">
       <h2 id="education" class="section-heading" data-reveal>

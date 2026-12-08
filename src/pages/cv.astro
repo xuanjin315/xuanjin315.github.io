@@ -1,5 +1,19 @@
 ---
-import { withBase } from '@utils/base';
+import { getLocale, localePath } from '@utils/i18n';
 
-return Astro.redirect(withBase('/experience/'), 301);
+const locale = getLocale(Astro.url.pathname);
+const target = localePath('/experience/', locale);
+if (locale === 'en') return Astro.redirect(target, 301);
 ---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>正在跳转至经历页面</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site ?? Astro.url)} />
+  </head>
+  <body><a href={target}>前往经历页面</a></body>
+</html>

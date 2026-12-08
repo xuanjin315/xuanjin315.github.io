@@ -2,8 +2,10 @@
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
 import { withBase } from '@utils/base';
+import { getLocale } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
+const zh = getLocale(Astro.url.pathname) === 'zh';
 const all = await getCollection('people');
 const current = all
   .filter((p) => p.data.group === 'current')
@@ -13,9 +15,14 @@ const alumni = all
   .sort((a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999));
 ---
 
-<Page title="People" description={`Research group members of ${site.author.name}`}>
+<Page
+  title={zh ? '研究成员' : 'People'}
+  description={zh
+    ? `${site.i18n.zhName}的研究团队成员`
+    : `Research group members of ${site.author.name}`}
+>
   <header class="post-header">
-    <h1 class="post-title">people</h1>
+    <h1 class="post-title">{zh ? '研究成员' : 'people'}</h1>
   </header>
 
   {
@@ -25,7 +32,7 @@ const alumni = all
           class="mb-6 text-xl font-bold"
           style="color: var(--global-theme-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.25rem;"
         >
-          Current Members
+          {zh ? '现任成员' : 'Current Members'}
         </h2>
         <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {current.map((person) => (
@@ -86,7 +93,7 @@ const alumni = all
                     rel="noopener noreferrer"
                     class="text-xs"
                     style="color: var(--global-text-color-light); text-decoration: none;"
-                    aria-label="Google Scholar"
+                    aria-label={zh ? '谷歌学术' : 'Google Scholar'}
                   >
                     gs
                   </a>
@@ -112,7 +119,7 @@ const alumni = all
           class="mb-6 text-xl font-bold"
           style="color: var(--global-theme-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.25rem;"
         >
-          Alumni
+          {zh ? '往届成员' : 'Alumni'}
         </h2>
         <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {alumni.map((person) => (
@@ -153,5 +160,11 @@ const alumni = all
     )
   }
 
-  {all.length === 0 && <p style="color: var(--global-text-color-light);">No people entries yet.</p>}
+  {
+    all.length === 0 && (
+      <p style="color: var(--global-text-color-light);">
+        {zh ? '暂无成员信息。' : 'No people entries yet.'}
+      </p>
+    )
+  }
 </Page>

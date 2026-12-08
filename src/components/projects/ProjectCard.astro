@@ -1,6 +1,7 @@
 ---
-import { site } from '@config/site';
 import { withBase } from '@utils/base';
+import { getLocale, localePath } from '@utils/i18n';
+import { projectCopy } from '@utils/research-i18n';
 import type { CollectionEntry } from 'astro:content';
 
 import IconGithub from '~icons/fa-brands/github';
@@ -11,7 +12,10 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const href = project.data.redirect ?? project.data.url ?? `${site.base}/projects/${project.id}/`;
+const locale = getLocale(Astro.url.pathname);
+const copy = projectCopy(project, locale);
+const href =
+  project.data.redirect ?? project.data.url ?? localePath(`/projects/${project.id}/`, locale);
 const isExternal = !!project.data.redirect;
 ---
 
@@ -20,7 +24,7 @@ const isExternal = !!project.data.redirect;
     project.data.img && (
       <img
         src={withBase(project.data.img)}
-        alt={project.data.img_alt ?? project.data.title}
+        alt={copy.img_alt ?? copy.title}
         loading="lazy"
         width="400"
         height="200"
@@ -36,11 +40,11 @@ const isExternal = !!project.data.redirect;
         rel={isExternal ? 'noopener noreferrer' : undefined}
         class="card-title-link"
       >
-        {project.data.title}
+        {copy.title}
         <span class="project-arrow" aria-hidden="true">{isExternal ? '↗' : '→'}</span>
       </a>
     </h3>
-    {project.data.description && <p class="project-description">{project.data.description}</p>}
+    {copy.description && <p class="project-description">{copy.description}</p>}
     {
       project.data.github && (
         <div class="project-links">
@@ -48,12 +52,14 @@ const isExternal = !!project.data.redirect;
             href={`https://github.com/${project.data.github}`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${project.data.title} on GitHub`}
+            aria-label={
+              locale === 'zh' ? `在 GitHub 上查看“${copy.title}”` : `${copy.title} on GitHub`
+            }
           >
             <IconGithub aria-hidden="true" />
           </a>
           {project.data.github_stars && (
-            <span class="stars" title="GitHub stars">
+            <span class="stars" title={locale === 'zh' ? 'GitHub 星标数' : 'GitHub stars'}>
               <IconStar width="12" height="12" aria-hidden="true" />
               <span data-github-stars={project.data.github_stars} />
             </span>

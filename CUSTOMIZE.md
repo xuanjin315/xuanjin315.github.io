@@ -105,6 +105,12 @@ export const site = {
 
 `subtitle` and `moreInfo` support HTML.
 
+The **En/中** link beside the theme control switches between each English page and its
+Simplified Chinese version under `/zh/`. Configure the Chinese name, site description
+and switch visibility in `src/config/languages.ts`. Set `enabled` to `false` to publish
+only the English pages. Edit the Chinese biography and experience entries in
+`src/data/about.zh.mdx` and `src/data/experience.zh.yml`.
+
 `url` and `base` in `site.ts` are derived from Astro's resolved environment, so you normally
 should not edit them directly. Use `ASTRO_SITE` and `ASTRO_BASE` instead.
 

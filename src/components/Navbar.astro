@@ -1,40 +1,48 @@
 ---
 import { site } from '@config/site';
+import { getLocale, localePath } from '@utils/i18n';
 
 import ReadingProgress from './ReadingProgress.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const other = zh ? 'en' : 'zh';
+const author = zh ? site.i18n.zhName : site.author.name.toUpperCase();
+const switchHint = zh ? '切换到英文' : 'Switch to Chinese';
+const searchLabel = zh ? '搜索' : 'Search';
+
 function isActive(href: string) {
-  const target = `${site.base}${href}`;
+  const target = localePath(href, locale);
   return href === '/' ? Astro.url.pathname === target : Astro.url.pathname.startsWith(target);
 }
 ---
 
-<nav class="navbar" aria-label="Main navigation">
+<nav class="navbar" aria-label={zh ? '主导航' : 'Main navigation'}>
   <div class="page-container nav-inner">
-    <a class="wordmark" href={`${site.base}/`}>{site.author.name.toUpperCase()}</a>
+    <a class="wordmark" href={localePath('/', locale)}>{author}</a>
     <div class="nav-links">
       {
         site.navbar.items.map((item) =>
           'href' in item ? (
             <a
               class="nav-link"
-              href={`${site.base}${item.href}`}
+              href={localePath(item.href, locale)}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
-              {item.label}
+              {zh ? (item.zhLabel ?? item.label) : item.label}
             </a>
           ) : (
             <details class="nav-group">
-              <summary class="nav-link">{item.label}</summary>
+              <summary class="nav-link">{zh ? (item.zhLabel ?? item.label) : item.label}</summary>
               <div class="submenu">
                 {item.children.map((child) => (
                   <a
                     class="nav-link"
-                    href={`${site.base}${child.href}`}
+                    href={localePath(child.href, locale)}
                     aria-current={isActive(child.href) ? 'page' : undefined}
                   >
-                    {child.label}
+                    {zh ? (child.zhLabel ?? child.label) : child.label}
                   </a>
                 ))}
               </div>
@@ -46,7 +54,7 @@ function isActive(href: string) {
     <div class="nav-tools">
       {
         site.features.search && (
-          <button id="search-toggle" type="button" aria-label="Search" title="Search">
+          <button id="search-toggle" type="button" aria-label={searchLabel} title={searchLabel}>
             <svg
               width="17"
               height="17"
@@ -63,10 +71,58 @@ function isActive(href: string) {
         )
       }
       {site.features.darkmode && <ThemeToggle />}
+      {
+        site.i18n.enabled && (
+          <a
+            class="language-switch"
+            data-language-switch={other}
+            data-astro-reload
+            href={localePath(Astro.url.pathname, other)}
+            hreflang={zh ? 'en' : 'zh-Hans'}
+            aria-label={`${site.i18n.switchLabel} · ${switchHint}`}
+            title={switchHint}
+          >
+            {site.i18n.switchLabel}
+          </a>
+        )
+      }
     </div>
   </div>
   {site.features.progressBar && <ReadingProgress />}
 </nav>
+
+<script>
+  // Static HTML supplies the target path. The browser adds its current query and fragment.
+  function syncLanguageLink() {
+    const link = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+    if (!link) return;
+    const url = new URL(link.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    link.href = url.href;
+  }
+
+  syncLanguageLink();
+  document.addEventListener('astro:page-load', syncLanguageLink);
+  window.addEventListener('hashchange', syncLanguageLink);
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element && event.target.closest('[data-language-switch]');
+    if (
+      !(link instanceof HTMLAnchorElement) ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    syncLanguageLink();
+    try {
+      localStorage.setItem('site-language', link.dataset.languageSwitch!);
+    } catch {
+      // The localized URL still works without browser storage.
+    }
+  });
+</script>
 
 <style>
   .navbar {
@@ -109,6 +165,24 @@ function isActive(href: string) {
   .nav-link:hover,
   .nav-link[aria-current='page'] {
     color: var(--global-heading-color);
+  }
+  .language-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 3rem;
+    color: var(--global-text-color);
+    white-space: nowrap;
+  }
+  .language-switch:hover,
+  .language-switch:focus-visible {
+    color: var(--global-heading-color);
+  }
+  .language-switch:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -3px;
+    border-radius: 0.4rem;
   }
   .nav-link[aria-current='page']::after {
     position: absolute;

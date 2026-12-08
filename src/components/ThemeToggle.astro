@@ -1,4 +1,9 @@
-<button data-light-toggle type="button" title="Toggle theme" aria-label="Toggle theme">
+---
+import { getLocale } from '@utils/i18n';
+const label = getLocale(Astro.url.pathname) === 'zh' ? '切换明暗主题' : 'Toggle theme';
+---
+
+<button data-light-toggle type="button" title={label} aria-label={label}>
   <!-- Moon icon: shown in light mode (click to go dark) -->
   <span data-light-toggle-icon="moon">
     <svg

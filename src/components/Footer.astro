@@ -1,8 +1,10 @@
 ---
 import { site } from '@config/site';
+import { getLocale } from '@utils/i18n';
 
+const zh = getLocale(Astro.url.pathname) === 'zh';
 const year = new Date().getFullYear();
-const lastUpdated = new Date().toLocaleDateString('en-US', {
+const lastUpdated = new Date().toLocaleDateString(zh ? 'zh-CN' : 'en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -11,11 +13,19 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
 
 <footer class:list={['site-footer', { sticky: site.footer.position === 'sticky' }]}>
   <div class="page-container footer-inner">
-    <p>&copy; {year} {site.author.name}</p>
+    <p>&copy; {year} {zh ? site.i18n.zhName : site.author.name}</p>
     <div class="credits">
-      {site.footer.text && <span set:html={site.footer.text} />}
-      {site.footer.lastUpdated && <span>Last updated {lastUpdated}.</span>}
-      {site.footer.impressum && <a href={site.footer.impressum}>Legal Notice</a>}
+      {site.footer.text && <span set:html={zh ? site.footer.zhText : site.footer.text} />}
+      {
+        site.footer.lastUpdated && (
+          <span>{zh ? `更新于 ${lastUpdated}` : `Last updated ${lastUpdated}.`}</span>
+        )
+      }
+      {
+        site.footer.impressum && (
+          <a href={site.footer.impressum}>{zh ? '法律声明' : 'Legal Notice'}</a>
+        )
+      }
     </div>
   </div>
 </footer>

@@ -1,6 +1,8 @@
 ---
+import { blogLabels } from '@components/blog/labels';
 import { site } from '@config/site';
 import Page from '@layouts/Page.astro';
+import { getLocale, localePath } from '@utils/i18n';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('posts', (p) => !p.data.hidden && !p.data.draft);
@@ -14,31 +16,41 @@ for (const post of posts) {
 
 const maxCount = Math.max(...tagCounts.values(), 1);
 const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+const locale = getLocale(Astro.url.pathname);
+const zh = locale === 'zh';
+const labels = blogLabels(locale);
 ---
 
-<Page title="Tags" description={`All post tags on ${site.author.name}'s blog`}>
+<Page
+  title={zh ? '标签' : 'Tags'}
+  description={zh
+    ? `${site.i18n.zhName}博客的全部文章标签`
+    : `All post tags on ${site.author.name}'s blog`}
+>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">tags</h1>
+      <h1 class="post-title">{zh ? '标签' : 'tags'}</h1>
       <p>
-        <a href={`${site.base}/blog/`} style="color: var(--global-theme-color);">← Back to blog</a>
+        <a href={localePath('/blog/', locale)} style="color: var(--global-theme-color);"
+          >← {labels.back}</a
+        >
       </p>
     </header>
     {
       tags.length === 0 ? (
-        <p style="color: var(--global-text-color-light);">No tags yet.</p>
+        <p style="color: var(--global-text-color-light);">{zh ? '暂无标签。' : 'No tags yet.'}</p>
       ) : (
         <div class="tag-cloud">
           {tags.map(([tag, count]) => {
             const size = 0.8 + (count / maxCount) * 1.2;
             return (
               <a
-                href={`${site.base}/blog/tag/${tag}/`}
+                href={localePath(`/blog/tag/${tag}/`, locale)}
                 class="tag-item"
                 style={`font-size: ${size}rem;`}
-                title={`${count} post${count !== 1 ? 's' : ''}`}
+                title={zh ? `${count} 篇文章` : `${count} post${count !== 1 ? 's' : ''}`}
               >
-                {tag}
+                {labels.topic(tag)}
                 <sup class="tag-count">{count}</sup>
               </a>
             );
