@@ -93,11 +93,14 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
     };
   }
 
+  let activeSearch: HTMLElement | null = null;
+
   async function initSearch() {
     await customElements.whenDefined('ninja-keys');
 
     const nk = document.querySelector('#ninja-search') as any;
-    if (!nk) return;
+    if (!nk || nk === activeSearch) return;
+    activeSearch = nk;
 
     const el = nk as HTMLElement;
     const navItems: RawItem[] = JSON.parse(el.dataset.navItems ?? '[]');
@@ -109,22 +112,6 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
     const defaultData = [...navData, ...contentData];
 
     nk.data = navData; // show nav items while idle
-
-    // Open on search button click
-    document.querySelectorAll('#search-toggle').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        nk.open();
-      });
-    });
-
-    // ⌘K / Ctrl+K
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        nk.open();
-      }
-    });
 
     // Pagefind — lazy-loaded on first search query
     let pagefind: any = null;
@@ -189,6 +176,13 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
     attributeFilter: ['data-theme'],
   });
 
+  // The toolbar is replaced on navigation, while the search dialog persists.
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('#search-toggle')) {
+      document.querySelector('ninja-keys')?.open();
+    }
+  });
+
   syncNinjaTheme();
   initSearch();
   document.addEventListener('astro:after-swap', () => {
@@ -198,34 +192,24 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
 </script>
 
 <style is:global>
-  /* Base (light mode) theme */
-  ninja-keys {
-    --ninja-accent-color: var(--global-theme-color);
+  ninja-keys,
+  html[data-theme='dark'] ninja-keys.dark {
+    --ninja-accent-color: var(--global-heading-color);
     --ninja-text-color: var(--global-text-color);
     --ninja-secondary-text-color: var(--global-text-color-light);
-    --ninja-secondary-background-color: var(--global-divider-color);
-    --ninja-selected-background: var(--global-theme-color);
+    --ninja-secondary-background-color: var(--global-sheen);
+    --ninja-selected-background: var(--global-sheen);
+    --ninja-selected-text-color: var(--global-heading-color);
     --ninja-icon-color: var(--global-text-color-light);
     --ninja-icon-size: 1rem;
     --ninja-separate-border: 1px solid var(--global-divider-color);
-    --ninja-modal-background: var(--global-card-bg-color, var(--global-bg-color));
+    --ninja-modal-background: var(--global-card-bg-color);
     --ninja-footer-background: var(--global-bg-color);
     --ninja-group-text-color: var(--global-text-color-light);
     --ninja-placeholder-color: var(--global-text-color-light);
     --ninja-z-index: 9999;
-    --ninja-modal-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
-    --ninja-overflow-background: rgba(0, 0, 0, 0.5);
-  }
-
-  /* Dark mode — override ninja-keys' built-in .dark defaults to match our scheme */
-  html[data-theme='dark'] ninja-keys {
-    --ninja-text-color: var(--global-text-color); /* #e0e0e0 not ninja's dim #7d7d7d */
-    --ninja-selected-text-color: var(--global-hover-text-color);
-    --ninja-accent-color: var(--global-theme-color); /* cyan, not ninja's purple */
-    --ninja-selected-background: var(--global-theme-color); /* cyan highlight */
-    --ninja-modal-background: var(--global-card-bg-color); /* #212529 */
-    --ninja-footer-background: var(--global-bg-color); /* #1c1c1d */
-    --ninja-modal-shadow: 0 16px 70px rgba(0, 0, 0, 0.5);
+    --ninja-font-family: var(--font-sans);
+    --ninja-modal-shadow: 0 0 0 1px var(--global-border-hover);
     --ninja-overflow-background: rgba(0, 0, 0, 0.7);
   }
 </style>

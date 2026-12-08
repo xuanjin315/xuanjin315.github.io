@@ -99,8 +99,8 @@ export async function GET(_ctx: APIContext): Promise<Response> {
       priority: 0.8,
     },
     {
-      url: loc('/cv/'),
-      lastmod: gitLastmod('src/pages/cv.astro'),
+      url: loc('/experience/'),
+      lastmod: gitLastmod('src/data/experience.yml'),
       changefreq: 'monthly',
       priority: 0.7,
     },

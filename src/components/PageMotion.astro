@@ -1,0 +1,111 @@
+---
+import { site } from '@config/site';
+---
+
+{site.features.editorialMotion && <span data-reveals-enabled hidden />}
+
+<style is:global>
+  [data-scroll-progress] {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--global-theme-color);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.js-reveal [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    html.js-reveal [data-reveal].is-visible,
+    html.js-reveal [data-reveal]:focus-within {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html.js-reveal [data-reveal]:focus-within {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let observer: IntersectionObserver | undefined;
+  let progress: HTMLElement | null = null;
+  let progressFrame: number | null = null;
+  let currentPage: HTMLElement | undefined;
+
+  function updateProgress() {
+    progressFrame = null;
+    if (!progress) return;
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+    progress.style.transform = `scaleX(${ratio})`;
+  }
+
+  function scheduleProgress() {
+    if (progress && progressFrame === null) progressFrame = requestAnimationFrame(updateProgress);
+  }
+
+  function setupReveals() {
+    observer?.disconnect();
+    const enabled =
+      document.querySelector('[data-reveals-enabled]') !== null &&
+      !reducedMotion.matches &&
+      'IntersectionObserver' in window;
+
+    document.documentElement.classList.toggle('js-reveal', enabled);
+    if (!enabled) return;
+    observer = new IntersectionObserver(
+      (entries, activeObserver) => {
+        const siblings = new Map<Element | null, number>();
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const element = entry.target as HTMLElement;
+          const parent = element.parentElement;
+          const index = siblings.get(parent) ?? 0;
+          siblings.set(parent, index + 1);
+          element.style.setProperty('--reveal-delay', `${index * 60}ms`);
+          element.classList.add('is-visible');
+          activeObserver.unobserve(element);
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' },
+    );
+
+    for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
+      if (element.dataset.reveal === 'hero') element.classList.add('is-visible');
+      else if (!element.classList.contains('is-visible')) observer.observe(element);
+    }
+  }
+
+  const documentSize =
+    'ResizeObserver' in window ? new ResizeObserver(scheduleProgress) : undefined;
+
+  function setupPage() {
+    if (currentPage !== document.body) {
+      currentPage = document.body;
+      progress = document.querySelector('[data-scroll-progress]');
+      documentSize?.disconnect();
+      if (progress) documentSize?.observe(document.body);
+      setupReveals();
+    }
+    scheduleProgress();
+  }
+
+  window.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress);
+  reducedMotion.addEventListener('change', setupReveals);
+  setupPage();
+  document.addEventListener('astro:after-swap', setupPage);
+  document.addEventListener('astro:page-load', setupPage);
+</script>

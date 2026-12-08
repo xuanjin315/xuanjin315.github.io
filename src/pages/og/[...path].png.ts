@@ -39,16 +39,8 @@ const FONTS = [
 
 const W = 1200;
 const H = 630;
-const ACCENT = '#4e76a0'; // default accent; overridden below if theme.color is set
-
-function accentColor(): string {
-  const c = site.theme?.color?.light;
-  return c && c !== 'auto' ? c : ACCENT;
-}
-
 /** Build a satori element tree for the OG card */
 function ogCard(title: string, description: string | undefined, type: string) {
-  const accent = accentColor();
   const authorLine = `${site.author.name}${type === 'post' ? ' · Blog' : type === 'project' ? ' · Projects' : ''}`;
   const desc = description
     ? description.length > 140
@@ -65,32 +57,12 @@ function ogCard(title: string, description: string | undefined, type: string) {
         flexDirection: 'column',
         width: W,
         height: H,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#050507',
         fontFamily: 'Roboto',
         position: 'relative',
         padding: '0',
       },
     },
-    // Left accent bar
-    React.createElement('div', {
-      style: {
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        bottom: 0,
-        width: 12,
-        backgroundColor: accent,
-      },
-    }),
-    // Top stripe
-    React.createElement('div', {
-      style: {
-        width: W,
-        height: 8,
-        backgroundColor: accent,
-        flexShrink: 0,
-      },
-    }),
     // Main content
     React.createElement(
       'div',
@@ -99,7 +71,7 @@ function ogCard(title: string, description: string | undefined, type: string) {
           display: 'flex',
           flexDirection: 'column',
           flex: 1,
-          padding: '52px 72px 44px 84px',
+          padding: '52px 72px 44px',
           justifyContent: 'space-between',
         },
       },
@@ -109,7 +81,7 @@ function ogCard(title: string, description: string | undefined, type: string) {
         {
           style: {
             fontSize: 22,
-            color: '#888888',
+            color: '#a1a1aa',
             fontWeight: 400,
             letterSpacing: '0.01em',
           },
@@ -126,11 +98,11 @@ function ogCard(title: string, description: string | undefined, type: string) {
             style: {
               fontSize: title.length > 60 ? 46 : title.length > 40 ? 52 : 60,
               fontWeight: 700,
-              color: '#1a1a1a',
+              color: '#fafafa',
               lineHeight: 1.15,
             },
           },
-          title,
+          title.toUpperCase(),
         ),
         desc &&
           React.createElement(
@@ -138,7 +110,7 @@ function ogCard(title: string, description: string | undefined, type: string) {
             {
               style: {
                 fontSize: 26,
-                color: '#555555',
+                color: '#a1a1aa',
                 fontWeight: 400,
                 lineHeight: 1.45,
               },
@@ -153,12 +125,14 @@ function ogCard(title: string, description: string | undefined, type: string) {
           style: {
             display: 'flex',
             alignItems: 'center',
+            borderTop: '1px solid #303035',
+            paddingTop: 22,
             justifyContent: 'space-between',
           },
         },
         React.createElement(
           'div',
-          { style: { fontSize: 20, color: '#aaaaaa', fontWeight: 400 } },
+          { style: { fontSize: 20, color: '#a1a1aa', fontWeight: 400 } },
           hostname,
         ),
         React.createElement(
@@ -166,7 +140,7 @@ function ogCard(title: string, description: string | undefined, type: string) {
           {
             style: {
               fontSize: 16,
-              color: accent,
+              color: '#a1a1aa',
               fontWeight: 700,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',

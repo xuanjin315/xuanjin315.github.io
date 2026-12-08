@@ -1,0 +1,37 @@
+education:
+  - title: New York University
+    role: Undergraduate
+    location: New York, NY
+    period: 2023–present
+    summary: Studying computer science and data science.
+    coursework: []
+    honors: []
+
+research:
+  - title: Independent & Collaborative Research
+    role: Student Researcher
+    location: New York, NY
+    period: 2025–present
+    summary: Research in natural language processing and mechanistic interpretability.
+    highlights:
+      - Trace how information from attention and feed-forward layers shapes a model’s answer.
+      - Build multi-model benchmarks to study what happens when evidence in a prompt conflicts with learned knowledge.
+      - Test whether steering activations at a single site can change an answer without retraining the model.
+
+capabilities:
+  - group: Research Focus
+    items:
+      - Mechanistic Interpretability
+      - LLM Factuality
+      - Knowledge Conflicts
+      - Causal Steering
+  - group: Systems & Frameworks
+    items:
+      - Python
+      - PyTorch
+      - Transformers
+      - Multi-GPU Evaluation
+  - group: Languages
+    items:
+      - English
+      - Mandarin Chinese

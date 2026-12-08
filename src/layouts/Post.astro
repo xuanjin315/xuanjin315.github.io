@@ -4,7 +4,6 @@ import RelatedPosts from '@components/blog/RelatedPosts.astro';
 import SocialShare from '@components/blog/SocialShare.astro';
 import Giscus from '@components/Giscus.astro';
 import Newsletter from '@components/Newsletter.astro';
-import ReadingProgress from '@components/ReadingProgress.astro';
 import TOC from '@components/TOC.astro';
 import { site } from '@config/site';
 import { relatedPosts } from '@utils/posts';
@@ -132,7 +131,6 @@ const jsonLd = {
       </>
     )}
   </Fragment>
-  {site.features.progressBar && <ReadingProgress />}
 
   <div class="page-container py-8">
     <div class="flex gap-8">

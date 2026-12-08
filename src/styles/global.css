@@ -4,81 +4,6 @@
 /* KaTeX math CSS — bundled locally so it's always available (no CDN dependency) */
 @import 'katex/dist/katex.min.css';
 
-/* ─── Self-hosted fonts — Latin subset only, font-display: fallback (no FOUT) ── */
-/* Custom @font-face rules referencing Fontsource WOFF2 files (Latin only).
-   font-display: fallback = 100ms block period, then 3s swap window.
-   If font loads within that window it swaps; otherwise fallback persists
-   for the rest of the page load. Cached on subsequent visits = instant. */
-
-/* Roboto 300 */
-@font-face {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 300;
-  src: url('@fontsource/roboto/files/roboto-latin-300-normal.woff2') format('woff2');
-}
-/* Roboto 400 */
-@font-face {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 400;
-  src: url('@fontsource/roboto/files/roboto-latin-400-normal.woff2') format('woff2');
-}
-/* Roboto 400 italic */
-@font-face {
-  font-family: 'Roboto';
-  font-style: italic;
-  font-display: fallback;
-  font-weight: 400;
-  src: url('@fontsource/roboto/files/roboto-latin-400-italic.woff2') format('woff2');
-}
-/* Roboto 700 */
-@font-face {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 700;
-  src: url('@fontsource/roboto/files/roboto-latin-700-normal.woff2') format('woff2');
-}
-/* Roboto Condensed 400 */
-@font-face {
-  font-family: 'Roboto Condensed';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 400;
-  src: url('@fontsource/roboto-condensed/files/roboto-condensed-latin-400-normal.woff2')
-    format('woff2');
-}
-/* Roboto Condensed 700 */
-@font-face {
-  font-family: 'Roboto Condensed';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 700;
-  src: url('@fontsource/roboto-condensed/files/roboto-condensed-latin-700-normal.woff2')
-    format('woff2');
-}
-/* Source Code Pro 400 */
-@font-face {
-  font-family: 'Source Code Pro';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 400;
-  src: url('@fontsource/source-code-pro/files/source-code-pro-latin-400-normal.woff2')
-    format('woff2');
-}
-/* Source Code Pro 600 */
-@font-face {
-  font-family: 'Source Code Pro';
-  font-style: normal;
-  font-display: fallback;
-  font-weight: 600;
-  src: url('@fontsource/source-code-pro/files/source-code-pro-latin-600-normal.woff2')
-    format('woff2');
-}
-
 /* Configure dark: variant to use data-theme attribute (matches Base.astro) */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -106,16 +31,15 @@
 
 @layer utilities {
   /**
-   * .page-container — max-width wrapper matching al-folio's 930px container.
+   * .page-container — shared editorial content width.
    * Use on all top-level page sections.
    */
   .page-container {
     width: 100%;
-    max-width: 930px;
+    max-width: 1168px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-inline: clamp(1.5rem, 3.5vw, 3rem);
   }
 
   /* Scrollable list (news, latest posts) */
@@ -390,12 +314,6 @@
   /* ─── Shared page-level heading (used on publications, cv, teaching, etc.) ── */
   .post-header {
     margin-bottom: 1.5rem;
-  }
-  h1.post-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--global-text-color);
-    font-family: var(--font-sans);
   }
 
   /* ─── Profile (matches al-folio .profile) ────────────────────────── */
@@ -1246,8 +1164,8 @@ body[data-footer-position='sticky'] {
   right: 30px;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  border: none;
+  border-radius: 4px;
+  border: 1px solid var(--global-divider-color);
   cursor: pointer;
   z-index: 200; /* above sticky footer (z-index: 100) */
   display: none;

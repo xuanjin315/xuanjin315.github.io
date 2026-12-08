@@ -20,8 +20,8 @@ const entries = parseBibtex(bibRaw).sort((a, b) => {
 const coauthors = (yaml.load(coauthorsRaw) ?? {}) as CoauthorMap;
 const citations = (yaml.load(citationsRaw) ?? {}) as Record<string, number>;
 
-const showAltmetric = site.publications.badges.altmetric;
-const showDimensions = site.publications.badges.dimensions;
+const showAltmetric = entries.length > 0 && site.publications.badges.altmetric;
+const showDimensions = entries.length > 0 && site.publications.badges.dimensions;
 const maxAuthorLimit = site.publications.maxAuthorLimit;
 const showThumbnails = site.publications.thumbnails;
 const authorLastName = site.publications.authorLastName ?? site.author.name.split(' ').pop() ?? '';
@@ -65,27 +65,33 @@ const badges = site.publications.badges;
       })
     }
   </Fragment>
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">publications</h1>
+  <div class="publication-page">
+    <header class="post-header" data-reveal="hero">
+      <h1 class="post-title">PUBLICATIONS</h1>
     </header>
 
-    <article>
-      <BibSearch
-        client:load
-        entries={entries}
-        maxAuthorLimit={maxAuthorLimit}
-        showThumbnails={showThumbnails}
-        authorLastName={authorLastName}
-        previewDir={previewDir}
-        pdfDir={pdfDir}
-        labels={labels}
-        detailBase={site.base}
-        coauthors={coauthors}
-        citations={citations}
-        scholarUserId={scholarUserId}
-        badges={badges}
-      />
+    <article class="publication-list" data-reveal>
+      {
+        entries.length > 0 ? (
+          <BibSearch
+            client:load
+            entries={entries}
+            maxAuthorLimit={maxAuthorLimit}
+            showThumbnails={showThumbnails}
+            authorLastName={authorLastName}
+            previewDir={previewDir}
+            pdfDir={pdfDir}
+            labels={labels}
+            detailBase={site.base}
+            coauthors={coauthors}
+            citations={citations}
+            scholarUserId={scholarUserId}
+            badges={badges}
+          />
+        ) : (
+          <p class="section-eyebrow publication-note">{labels.forthcoming}</p>
+        )
+      }
     </article>
   </div>
 </Page>
@@ -93,3 +99,23 @@ const badges = site.publications.badges;
 {showAltmetric && <script is:inline src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" />}
 
 {showDimensions && <script is:inline async src="https://badge.dimensions.ai/badge.js" />}
+
+<style>
+  .publication-page {
+    padding-top: clamp(1.5rem, 5vw, 4.25rem);
+  }
+
+  .post-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .publication-list {
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .publication-note {
+    color: var(--global-text-color);
+    line-height: 1.85;
+  }
+</style>

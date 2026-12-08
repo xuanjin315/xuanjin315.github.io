@@ -1,18 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Xuanjin Dong Monogram">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="348" viewBox="0 0 480 348" role="img" aria-labelledby="title">
+  <title id="title">Xuanjin Dong monogram</title>
   <defs>
-    <radialGradient id="glow" cx="50%" cy="20%" r="75%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#070a0f" stop-opacity="0" />
-    </radialGradient>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1" />
+      <path d="M32 .5H.5V32" fill="none" stroke="#e4e4e7" stroke-opacity=".065"/>
     </pattern>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e4e4e7"/><stop offset="1" stop-color="#949497"/>
+    </linearGradient>
+    <path id="monogram" fill-rule="evenodd" d="M0 0H34L66 52 98 0H132L84 77 135 156H98L65 101 31 156H-5L46 77Z M145 0H202C254 0 286 29 286 78S254 156 202 156H145Z M176 29V127H200C235 127 253 110 253 78S235 29 200 29Z"/>
+    <g id="layers" fill="#141417" stroke="#99999f" stroke-width=".85">
+      <use href="#monogram" x="4" y="8"/><use href="#monogram" x="3" y="6"/>
+      <use href="#monogram" x="2" y="4"/><use href="#monogram" x="1" y="2"/>
+    </g>
+    <path id="register" d="M-4 0h8M0-4v8" fill="none" stroke="#a1a1aa" stroke-width="1"/>
   </defs>
-  <rect width="400" height="400" rx="28" fill="#0b1018" />
-  <rect width="400" height="400" rx="28" fill="url(#grid)" />
-  <rect width="400" height="400" rx="28" fill="url(#glow)" />
-  <rect x="14" y="14" width="372" height="372" rx="20" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.5" />
-  <path d="M 36 52 L 36 36 L 52 36 M 348 36 L 364 36 L 364 52 M 36 348 L 36 364 L 52 364 M 348 364 L 364 364 L 364 348" fill="none" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="2" />
-  <text x="200" y="218" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-size="112" font-weight="600" letter-spacing="6" fill="#f8fafc">XD</text>
-  <text x="200" y="274" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="4" fill="#38bdf8">NYU // NLP</text>
+  <rect x=".5" y=".5" width="479" height="347" rx="4" fill="#0b0b0f" stroke="#3b3b40"/>
+  <path fill="url(#grid)" d="M1 1h478v346H1z"/>
+  <g fill="none" stroke="#a1a1aa" stroke-opacity=".16" stroke-width="1">
+    <path d="M0 236 480 99M0 305 480 168M113 348 26 0M455 348 368 0"/>
+  </g>
+  <g transform="matrix(1 -.285 .23 .98 63 107)" stroke-linejoin="round">
+    <use href="#layers" x="12" y="24"/><use href="#layers" x="8" y="16"/>
+    <use href="#layers" x="4" y="8"/><use href="#layers"/>
+    <use href="#monogram" fill="url(#face)" stroke="#dedee0" stroke-width="1.2"/>
+  </g>
+  <g opacity=".8">
+    <use href="#register" x="24" y="24"/><use href="#register" x="456" y="24"/>
+    <use href="#register" x="24" y="324"/><use href="#register" x="456" y="324"/>
+  </g>
 </svg>

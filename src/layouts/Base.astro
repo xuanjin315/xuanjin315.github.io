@@ -3,6 +3,8 @@ import '@styles/global.css';
 
 import Footer from '@components/Footer.astro';
 import Navbar from '@components/Navbar.astro';
+import PageMotion from '@components/PageMotion.astro';
+import ParticleField from '@components/ParticleField.astro';
 import SearchTrigger from '@components/search/SearchTrigger.astro';
 import { site } from '@config/site';
 import { ClientRouter } from 'astro:transitions';
@@ -71,6 +73,30 @@ const personJsonLd = isHome ? JSON.stringify({
 <html lang={site.lang} data-theme={site.theme.default === 'dark' ? 'dark' : 'light'}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content={site.theme.default === 'light' ? 'light dark' : 'dark light'} />
+    <style is:inline>
+      html[data-theme='dark'] { background: #050507; color-scheme: dark; }
+      html[data-theme='light'] { background: #fafafa; color-scheme: light; }
+    </style>
+    <script is:inline define:vars={{ defaultTheme: site.theme.default }}>
+      function applyTheme() {
+        let preference = defaultTheme;
+        try {
+          const stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') preference = stored;
+        } catch { /* Use the configured theme when storage is unavailable. */ }
+        document.documentElement.dataset.theme = preference === 'system'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : preference;
+        document.documentElement.dataset.themeSetting = preference;
+      }
+      applyTheme();
+      if (!window.__themeInitialized) {
+        window.__themeInitialized = true;
+        document.addEventListener('astro:after-swap', applyTheme);
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {(robots || noindex) && <meta name="robots" content={robots ?? 'noindex, nofollow'} />}
@@ -80,13 +106,12 @@ const personJsonLd = isHome ? JSON.stringify({
 
     <!-- Favicon -->
     <link rel="icon" href={`${site.base}/favicon.svg`} type="image/svg+xml" />
-    <link rel="alternate icon" href={`${site.base}/favicon.ico`} />
 
-    <!-- Modern minimalist sci-fi typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Editorial display, body and metadata families -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -186,28 +211,6 @@ const personJsonLd = isHome ? JSON.stringify({
     <!-- Named slot for page-specific head content (e.g. JSON-LD from Post.astro) -->
     <slot name="head" />
 
-    <!--
-      Dark mode: must run BEFORE any CSS to prevent FOUC.
-      Reads stored preference, falls back to system preference, then site default.
-      Re-applies after each View Transition swap to keep the theme consistent.
-    -->
-    <script is:inline define:vars={{ defaultTheme: site.theme.default }}>
-      function applyTheme() {
-        const stored = localStorage.getItem('theme');
-        let theme;
-        if (stored === 'light' || stored === 'dark') {
-          theme = stored;
-        } else if (defaultTheme === 'system') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        } else {
-          theme = defaultTheme;
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.setAttribute('data-theme-setting', stored || 'system');
-      }
-      applyTheme();
-      document.addEventListener('astro:after-swap', applyTheme);
-    </script>
   </head>
 
   <body
@@ -225,12 +228,14 @@ const personJsonLd = isHome ? JSON.stringify({
       Skip to main content
     </a>
 
+    {site.features.editorialMotion && <ParticleField />}
+    <PageMotion />
     <Navbar />
 
     <!-- ⌘K Search (ninja-keys + Pagefind) — persisted across View Transitions -->
     {site.features.search && <SearchTrigger transition:persist />}
 
-    <main id="main-content" class="flex-1" data-pagefind-body>
+    <main id="main-content" class="relative z-1 flex-1" data-pagefind-body>
       <slot />
     </main>
 
@@ -291,7 +296,7 @@ const personJsonLd = isHome ? JSON.stringify({
     }
 
     <!-- Back to top button -->
-    <button id="back-to-top" aria-label="Back to top" title="Back to top">
+    {site.features.backToTop && <button id="back-to-top" aria-label="Back to top" title="Back to top">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -306,7 +311,7 @@ const personJsonLd = isHome ? JSON.stringify({
       >
         <path d="m18 15-6-6-6 6"></path>
       </svg>
-    </button>
+    </button>}
 
     <script>
       let btn = document.getElementById('back-to-top');
@@ -316,7 +321,7 @@ const personJsonLd = isHome ? JSON.stringify({
       }
 
       function attachClick() {
-        btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
       }
 
       window.addEventListener('scroll', updateVisibility, { passive: true });

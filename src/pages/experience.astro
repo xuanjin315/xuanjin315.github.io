@@ -1,0 +1,203 @@
+---
+import { site } from '@config/site';
+import { experience } from '@data/experience';
+import Page from '@layouts/Page.astro';
+---
+
+<Page title="Experience" description={`Education and research experience of ${site.author.name}`}>
+  <div class="experience-page">
+    <header class="post-header" data-reveal="hero">
+      <h1 class="post-title">EXPERIENCE</h1>
+    </header>
+
+    <section class="experience-band" aria-labelledby="education">
+      <h2 id="education" class="section-heading" data-reveal>
+        <span class="section-eyebrow" aria-hidden="true">01</span> Education
+      </h2>
+      <div>
+        {
+          experience.education.map((entry) => (
+            <article class="entry" data-reveal>
+              <p class="entry-meta">{entry.period}</p>
+              <h3>{entry.title}</h3>
+              <p class="entry-role">
+                {entry.role} · {entry.location}
+              </p>
+              <p>{entry.summary}</p>
+              {entry.coursework && entry.coursework.length > 0 && (
+                <>
+                  <h4>Coursework</h4>
+                  <ul class="details">
+                    {entry.coursework.map((course) => (
+                      <li>{course}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {entry.honors && entry.honors.length > 0 && (
+                <>
+                  <h4>Honors</h4>
+                  <ul class="details">
+                    {entry.honors.map((honor) => (
+                      <li>{honor}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="experience-band" aria-labelledby="research">
+      <h2 id="research" class="section-heading" data-reveal>
+        <span class="section-eyebrow" aria-hidden="true">02</span> Research
+      </h2>
+      <div>
+        {
+          experience.research.map((entry) => (
+            <article class="entry" data-reveal>
+              <p class="entry-meta">{entry.period}</p>
+              <h3>{entry.title}</h3>
+              <p class="entry-role">
+                {entry.role} · {entry.location}
+              </p>
+              <p>{entry.summary}</p>
+              <ul class="details">
+                {entry.highlights.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="experience-band" aria-labelledby="capabilities">
+      <h2 id="capabilities" class="section-heading" data-reveal>
+        <span class="section-eyebrow" aria-hidden="true">03</span> Capabilities &amp; Stack
+      </h2>
+      <div class="capabilities">
+        {
+          experience.capabilities.map(({ group, items }) => (
+            <div data-reveal>
+              <h3>{group}</h3>
+              <ul class="tags">
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .experience-page {
+    padding-top: clamp(1.5rem, 5vw, 4.25rem);
+  }
+
+  .post-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .experience-band {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: clamp(2rem, 6vw, 7rem);
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .section-heading {
+    max-width: 15ch;
+    margin: 0;
+  }
+
+  .section-eyebrow {
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .entry + .entry {
+    border-top: 1px solid var(--global-divider-color);
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .entry-meta {
+    margin: 0 0 0.65rem;
+    color: var(--global-text-color-light);
+    font: 400 0.75rem/1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .entry-role {
+    margin: 0.25rem 0 1rem;
+    color: var(--global-strong-color);
+  }
+
+  .details {
+    margin-top: 1.25rem;
+    padding-inline-start: 1rem;
+    list-style: square;
+  }
+
+  .details li + li {
+    margin-top: 0.55rem;
+  }
+
+  .details li::marker {
+    color: var(--global-text-color-light);
+    font-size: 0.65em;
+  }
+
+  .entry h4 {
+    margin-top: 1.5rem;
+  }
+
+  .capabilities {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    padding: 0.25rem 0.6rem;
+    background: var(--global-card-bg-color);
+    font: 400 0.76rem/1.6 var(--font-mono);
+  }
+
+  @media (max-width: 700px) {
+    .experience-band {
+      grid-template-columns: 1fr;
+      row-gap: 1.75rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 0.5rem 0 0;
+    }
+
+    .section-heading {
+      max-width: none;
+    }
+  }
+</style>

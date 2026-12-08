@@ -59,7 +59,7 @@ const relatedEntries =
     </nav>
 
     <!-- Page header -->
-    <header class="post-header">
+    <header class="post-header" data-reveal="hero">
       <h1 class="post-title">{title}</h1>
       {description && <p class="post-description">{description}</p>}
 
@@ -134,7 +134,7 @@ const relatedEntries =
       }
 
       <!-- Body content -->
-      <div class="prose" id="project-content">
+      <div class="prose" id="project-content" data-reveal>
         <Content />
       </div>
     </article>
@@ -226,25 +226,17 @@ const relatedEntries =
 <style>
   /* ── Post structure (matches al-folio page.liquid) ───────────────────────── */
   .post {
-    padding-top: 0;
+    padding-top: clamp(1.5rem, 5vw, 4.25rem);
   }
 
   .post-header {
     margin-bottom: 2rem;
   }
 
-  .post-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--global-text-color);
-    font-family: var(--font-sans);
-    margin-bottom: 0.5rem;
-  }
-
   .post-description {
     font-size: 1.1rem;
-    color: var(--global-text-color-light);
-    margin-bottom: 1rem;
+    color: var(--global-text-color);
+    margin: 1rem 0;
   }
 
   /* ── External link buttons ─────────────────────────────────────────────── */

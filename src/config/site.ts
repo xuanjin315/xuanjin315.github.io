@@ -6,6 +6,8 @@
  * All configuration is fully typed — your editor will catch mistakes.
  */
 
+import { homepage } from './homepage';
+
 // ─── Navigation types (exported for use in Navbar.astro / SearchTrigger) ────
 
 /** A simple navigation link. */
@@ -116,10 +118,10 @@ export const site = {
      * `href` values are relative to the site root (base is prepended automatically).
      */
     items: [
-      { label: 'about', href: '/' },
-      { label: 'publications', href: '/publications/' },
-      { label: 'projects', href: '/projects/' },
-      { label: 'cv', href: '/cv/' },
+      { label: 'ABOUT', href: '/' },
+      { label: 'EXPERIENCE', href: '/experience/' },
+      { label: 'PUBLICATIONS', href: '/publications/' },
+      { label: 'PROJECTS', href: '/projects/' },
     ] as NavItem[],
   },
 
@@ -143,19 +145,6 @@ export const site = {
      * 'hidden'  — footer is not rendered at all
      */
     position: 'normal' as 'sticky' | 'normal' | 'hidden',
-  },
-
-  // ─── CV page ───────────────────────────────────────────────────────────────
-
-  cv: {
-    /**
-     * Which CV data format to render.
-     * 'rendercv' → reads src/data/cv.yml (RenderCV YAML format)
-     * 'jsonresume' → reads src/data/resume.json (JSONResume format)
-     */
-    format: 'rendercv' as 'rendercv' | 'jsonresume',
-    /** Path to CV PDF for the download button in public/assets/pdf/. */
-    pdfPath: '',
   },
 
   // ─── Blog ──────────────────────────────────────────────────────────────────
@@ -192,6 +181,8 @@ export const site = {
 
   // ─── About page sections ──────────────────────────────────────────────────
 
+  homepage,
+
   announcements: {
     /** Show news/announcements section on the about page. */
     enabled: true,
@@ -220,7 +211,7 @@ export const site = {
     darkmode: true,
     /** Enable ⌘K search. */
     search: true,
-    /** Enable reading progress bar on blog posts. */
+    /** Enable the scroll-progress hairline beneath the navbar. */
     progressBar: true,
     /** Show back-to-top button. */
     backToTop: true,
@@ -245,6 +236,8 @@ export const site = {
      * Disable if you prefer full page reloads (e.g. for accessibility reasons).
      */
     viewTransitions: true,
+    /** Show the background particle field and reveal editorial sections on scroll. */
+    editorialMotion: true,
     /** Show social sharing links (X, LinkedIn, Facebook, email) at the bottom of blog posts. */
     socialShare: true,
   },
@@ -354,6 +347,7 @@ export const site = {
     pdfDir: '/assets/pdf/',
     /** UI labels — override for non-English sites. */
     labels: {
+      forthcoming: 'Manuscripts in preparation · Preprints forthcoming',
       abstract: 'Abs',
       bibtex: 'Bib',
       supp: 'Supp',
@@ -417,21 +411,13 @@ export const site = {
     /**
      * Primary accent color used for links, active nav items, badges, and highlights.
      * Accepts any CSS color string (hex, hsl, rgb, etc.).
-     * Set to 'auto' to use the built-in defaults (purple in light mode, cyan in dark mode).
-     *
-     * Example presets:
-     *   Purple (default): { light: '#b509ac', dark: '#2698ba' }
-     *   Blue:             { light: '#0076df', dark: '#68c0d9' }
-     *   Red:              { light: '#ff3636', dark: '#f29105' }
-     *   Green:            { light: '#009f06', dark: '#b7d12a' }
-     *   Orange:           { light: '#f29105', dark: '#efcc00' }
-     *   Custom hover:     { light: '#0076df', dark: '#68c0d9', hoverLight: '#0a53be', hoverDark: '#9fd8ea' }
+     * Set to 'auto' to use the monochrome palette in _colors.css.
      */
     color: {
-      light: '#0284c7' as string,
-      dark: '#38bdf8' as string,
-      hoverLight: '#0369a1' as string,
-      hoverDark: '#7dd3fc' as string,
+      light: '#09090B' as string,
+      dark: '#FAFAFA' as string,
+      hoverLight: '#3F3F46' as string,
+      hoverDark: '#D4D4D8' as string,
     },
   },
 } as const;

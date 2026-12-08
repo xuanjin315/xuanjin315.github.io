@@ -7,46 +7,52 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
 });
-
-const isSticky = site.footer.position === 'sticky';
-const footerStyle = [
-  'background-color: var(--global-footer-bg-color);',
-  'color: var(--global-footer-text-color);',
-  'padding: 1rem 0;',
-  isSticky ? 'position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;' : 'margin-top: auto;',
-].join(' ');
 ---
 
-<footer style={footerStyle}>
-  <div class="page-container text-center text-sm">
-    <p>
-      &copy; {year}
-      {site.author.name}.
+<footer class:list={['site-footer', { sticky: site.footer.position === 'sticky' }]}>
+  <div class="page-container footer-inner">
+    <p>&copy; {year} {site.author.name}</p>
+    <div class="credits">
       {site.footer.text && <span set:html={site.footer.text} />}
-      {site.footer.lastUpdated && <span class="ml-2">Last updated: {lastUpdated}.</span>}
-    </p>
-    {
-      site.footer.impressum && (
-        <p class="mt-1">
-          <a
-            href={site.footer.impressum}
-            style="color: var(--global-footer-link-color); text-decoration: none;"
-          >
-            Legal Notice
-          </a>
-        </p>
-      )
-    }
+      {site.footer.lastUpdated && <span>Last updated {lastUpdated}.</span>}
+      {site.footer.impressum && <a href={site.footer.impressum}>Legal Notice</a>}
+    </div>
   </div>
 </footer>
 
 <style>
-  footer a {
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    border-top: 1px solid var(--global-band-divider);
+    background: var(--global-footer-bg-color);
+  }
+  .site-footer.sticky {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+  }
+  .footer-inner,
+  .credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+  .footer-inner {
+    justify-content: space-between;
+    padding-block: 1.4rem;
+  }
+  .footer-inner p,
+  .credits {
+    font: 400 0.75rem/1.65 var(--font-mono);
+    color: var(--global-footer-text-color);
+  }
+  .credits :global(a) {
     color: var(--global-footer-link-color);
   }
-
-  footer a:hover {
-    color: var(--global-footer-text-color);
+  .credits :global(a:hover) {
     text-decoration: underline;
   }
 </style>

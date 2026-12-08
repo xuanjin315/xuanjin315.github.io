@@ -8,85 +8,43 @@ const projects = (await getCollection('projects')).sort(
   (a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999),
 );
 
-// Collect unique categories preserving first-appearance order
-const categories: string[] = [];
-for (const p of projects) {
-  if (p.data.category && !categories.includes(p.data.category)) {
-    categories.push(p.data.category);
-  }
+// Uncategorised entries remain visible alongside named groups.
+const groups = new Map<string, typeof projects>();
+for (const project of projects) {
+  const category = project.data.category ?? '';
+  const group = groups.get(category);
+  if (group) group.push(project);
+  else groups.set(category, [project]);
 }
-const hasCategories = categories.length > 0;
 ---
 
 <Page title="Projects" description={`Projects by ${site.author.name}`}>
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">projects</h1>
+  <div class="project-page">
+    <header class="post-header" data-reveal="hero">
+      <h1 class="post-title">PROJECTS</h1>
       <p class="post-description">{site.pages.projects.description}</p>
     </header>
-
-    <article>
-      <div class="projects">
-        {
-          projects.length === 0 ? (
-            <p style="color: var(--global-text-color-light);">No projects yet.</p>
-          ) : hasCategories ? (
-            categories.map((cat) => {
-              const catProjects = projects.filter((p) => p.data.category === cat);
-              return (
-                <>
-                  <a id={cat} href={`#${cat}`}>
-                    <h2 class="category">{cat}</h2>
-                  </a>
-                  <div class="projects-grid">
-                    {catProjects.map((project) => (
-                      <ProjectCard project={project} />
-                    ))}
-                  </div>
-                </>
-              );
-            })
-          ) : (
-            <div class="projects-grid">
-              {projects.map((project) => (
-                <ProjectCard project={project} />
-              ))}
-            </div>
-          )
-        }
-      </div>
-    </article>
+    {projects.length === 0 && <p>No projects yet.</p>}
+    {
+      Array.from(groups, ([category, entries]) => (
+        <div class="project-group">
+          {category && (
+            <h2 id={category} class="section-eyebrow" data-reveal>
+              {category}
+            </h2>
+          )}
+          <div class="project-list">
+            {entries.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </Page>
 
 <script>
-  function initCards() {
-    // Make cards clickable while allowing inner links to work independently
-    document.querySelectorAll<HTMLElement>('.card[data-href]').forEach((card) => {
-      card.style.cursor = 'pointer';
-
-      card.addEventListener('click', (e) => {
-        // If user clicked an <a> inside, let the browser handle it
-        if ((e.target as HTMLElement).closest('a')) return;
-        const href = card.dataset.href;
-        if (!href) return;
-        if (card.dataset.external === 'true') {
-          window.open(href, '_blank', 'noopener,noreferrer');
-        } else {
-          window.location.href = href;
-        }
-      });
-
-      // Keyboard accessibility
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.click();
-        }
-      });
-    });
-  }
-
   // Fetch GitHub star counts from the API
   async function loadGithubStars() {
     const spans = document.querySelectorAll<HTMLElement>('[data-github-stars]');
@@ -110,52 +68,45 @@ const hasCategories = categories.length > 0;
     );
   }
 
-  document.addEventListener('astro:page-load', () => {
-    initCards();
-    loadGithubStars();
-  });
+  document.addEventListener('astro:page-load', loadGithubStars);
 </script>
 
 <style>
-  /* ── Page structure ─────────────────────────────────────────────────────── */
-  .post {
-    padding-top: 0;
+  .project-page {
+    padding-top: clamp(1.5rem, 5vw, 4.25rem);
+  }
+
+  .post-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
 
   .post-description {
-    color: var(--global-text-color-light);
-    font-size: 1rem;
-    margin: 0;
+    margin: 0.8rem 0 0;
+    color: var(--global-text-color);
   }
 
-  /* ── Projects container ─────────────────────────────────────────────────── */
-  .projects a {
-    text-decoration: none;
+  .project-group {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem clamp(2rem, 6vw, 7rem);
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    border-top: 1px solid var(--global-divider-color);
   }
 
-  /* Category headings — right-aligned with divider (matches al-folio) */
-  h2.category {
-    color: var(--global-divider-color);
-    border-bottom: 1px solid var(--global-divider-color);
-    padding-top: 0.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    text-align: right;
-    font-family: var(--font-sans);
-    font-size: 1.25rem;
-    font-weight: 600;
-    text-transform: lowercase;
+  .project-list {
+    display: grid;
+    grid-column: 2;
+    align-content: start;
+    gap: 1rem;
   }
 
-  /* Remove underline from category anchor */
-  .projects a:has(h2.category) {
-    text-decoration: none;
-  }
+  @media (max-width: 700px) {
+    .project-group {
+      grid-template-columns: 1fr;
+    }
 
-  /* ── Responsive grid ─────────────────────────────────────────────────────── */
-  .projects-grid {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 -0.5rem;
+    .project-list {
+      grid-column: 1;
+    }
   }
 </style>

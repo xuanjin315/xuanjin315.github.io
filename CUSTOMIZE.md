@@ -14,7 +14,7 @@ This guide walks through every aspect of personalizing your as-folio site.
 6. [Blog posts](#6-blog-posts)
 7. [Publications (BibTeX)](#7-publications-bibtex) — BibTeX fields, co-author links, citation badges
 8. [Projects](#8-projects)
-9. [CV](#9-cv)
+9. [Experience](#8-experience)
 10. [Books](#10-books)
 11. [Teaching](#11-teaching)
 12. [People / Lab members](#12-people--lab-members)
@@ -155,7 +155,7 @@ socials: {
 
 ## 5. About page content
 
-Edit `src/pages/index.astro` to change the bio text. The About page auto-pulls from:
+Edit `src/data/about.mdx` for the opening research statement. Set the homepage labels, research topics, and visibility of the research and experience bands in `src/config/homepage.ts` (`site.homepage`). The experience preview uses the first education and research entries in `src/data/experience.yml`. The About page also reads:
 
 - **Announcements**: up to `site.announcements.limit` items from `src/content/announcements/`
 - **Latest posts**: up to `site.latestPosts.limit` posts from `src/content/posts/`
@@ -407,47 +407,13 @@ pages: {
 
 ---
 
-## 8. CV
+## 8. Experience
 
-The CV page supports two formats — switch with `site.cv.format`.
+Edit `src/data/experience.yml` to update the experience page and its homepage preview. The first education and research entries appear on the homepage. Each entry has a title, role, location, period and summary. Research entries also have a list of highlights.
 
-### RenderCV format (`src/data/cv.yml`)
+Add coursework and honors as lists under an education entry. Their headings appear when the lists contain items. The capabilities section uses groups of tags, each with a group name and an items list.
 
-```yaml
-cv:
-  name: Your Name
-  label: Professor of Physics
-  email: you@example.com
-
-  sections:
-    education:
-      - institution: MIT
-        area: Physics
-        studyType: PhD
-        startDate: '2010-09-01'
-        endDate: '2015-06-01'
-    experience:
-      - company: Your University
-        position: Professor
-        startDate: '2015-09-01'
-        endDate: 'present'
-        highlights:
-          - Teaching and research
-```
-
-### JSONResume format (`src/data/resume.json`)
-
-Standard [JSONResume](https://jsonresume.org/) schema.
-
-### CV PDF
-
-Place your CV PDF in `public/assets/pdf/` and set:
-
-```typescript
-cv: {
-  pdfPath: '/assets/pdf/your-cv.pdf',
-}
-```
+Existing links to `/cv/` redirect to `/experience/`.
 
 ---
 
@@ -583,44 +549,25 @@ Announcements appear on the About page (if `site.announcements.enabled: true`) a
 
 ## 14. Dark mode
 
-Dark mode is enabled by default (`site.features.darkmode: true`). The initial theme follows the OS preference.
-
-To default to a specific theme:
-
-```typescript
-theme: {
-  default: 'light',   // 'light' | 'dark' | 'system'
-},
-```
-
-Users can always toggle with the sun/moon button in the navbar.
+The site opens in dark mode. With `site.features.darkmode` enabled, visitors can use the navbar toggle to save a light or dark preference. Set `theme.default` to `'system'` to follow the operating system for first-time visitors.
 
 ### Theme color
 
-Override the primary accent color (used for links, active nav items, buttons, and badges)
-in `site.ts`:
+Set the link and control colors in `src/config/site.ts`.
 
 ```typescript
 theme: {
-  default: 'system',
+  default: 'dark',
   color: {
-    light: '#b509ac',  // accent color in light mode (any CSS color string)
-    dark: '#2698ba',   // accent color in dark mode
+    light: '#09090B',
+    dark: '#FAFAFA',
+    hoverLight: '#3F3F46',
+    hoverDark: '#D4D4D8',
   },
 },
 ```
 
-Set either value to `'auto'` to keep the built-in default for that mode.
-
-**Preset palettes:**
-
-| Name             | `light`   | `dark`    |
-| ---------------- | --------- | --------- |
-| Purple (default) | `#b509ac` | `#2698ba` |
-| Blue             | `#0076df` | `#68c0d9` |
-| Red              | `#ff3636` | `#f29105` |
-| Green            | `#009f06` | `#b7d12a` |
-| Orange           | `#f29105` | `#efcc00` |
+Use `'auto'` to inherit the corresponding color from `src/styles/_colors.css`.
 
 ---
 
@@ -761,7 +708,8 @@ All feature flags live in the `features` block of `site.ts`:
 features: {
   darkmode: true,       // dark/light toggle in navbar
   search: true,         // ⌘K search
-  progressBar: true,    // reading progress bar on posts
+  progressBar: true,    // scroll-progress hairline beneath the site navbar
+  editorialMotion: true, // particles and scroll reveals (respects reduced motion)
   backToTop: true,      // floating back-to-top button
   masonry: true,        // auto masonry layout for projects
   mediumZoom: true,     // click-to-zoom on images
@@ -775,24 +723,7 @@ features: {
 
 ## 22. Custom styles
 
-All theming is done through CSS custom properties defined in `src/styles/_colors.css`. Override them to change colors, fonts, and spacing site-wide:
-
-```css
-:root {
-  --global-theme-color: #b509ac; /* accent color (default: purple) */
-  --global-bg-color: #ffffff;
-  --global-text-color: #000000;
-  /* ... see _colors.css for full list */
-}
-
-[data-theme='dark'] {
-  --global-theme-color: #b509ac;
-  --global-bg-color: #1a1a1a;
-  --global-text-color: #e0e0e0;
-}
-```
-
-The easiest way to change the accent color is via `site.ts` (see §14 — Dark mode → Theme color). For other CSS variable overrides (background, text, borders, fonts, etc.), edit `src/styles/_colors.css` directly.
+Edit the surface, text and divider colors in `src/styles/_colors.css`. The `:root` rule defines the light palette, and `html[data-theme='dark']` defines the dark palette. Set the Geist font families and display sizes in `src/styles/_typography.css`.
 
 ---
 

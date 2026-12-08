@@ -1,165 +1,75 @@
-/*
- * as-folio color system
- *
- * CSS custom properties ported 1:1 from al-folio's _variables.scss + _themes.scss.
- * Variable names are preserved exactly so dark mode and component styles
- * remain consistent with the al-folio specification.
- */
-
-/* ─── Base color palette ─────────────────────────────────────────────────── */
-
-:root {
-  --color-red: #ff3636;
-  --color-red-dark: #b71c1c;
-  --color-orange: #f29105;
-  --color-blue: #0076df;
-  --color-blue-dark: #00369f;
-  --color-cyan: #2698ba;
-  --color-cyan-light: #68c0d9;
-  --color-green: #00ab37;
-  --color-green-lime: #b7d12a;
-  --color-green-dark: #009f06;
-  --color-green-light: #ddffdd;
-  --color-green-bright: #11d68b;
-  --color-purple: #b509ac;
-  --color-purple-dark: #8a0686;
-  --color-purple-light: #d467d0;
-  --color-pink: #f92080;
-  --color-pink-light: #ffdddd;
-  --color-yellow: #efcc00;
-  --color-grey: #828282;
-  --color-grey-light: #e0e0e0;
-  --color-grey-dark: #1c1c1d;
-  --color-grey-900: #212529;
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-code-bg-light: rgba(181, 9, 172, 0.05);
-  --color-code-bg-dark: #2c3237;
-}
-
-/* ─── Light theme (default) ──────────────────────────────────────────────── */
-
 :root {
   color-scheme: light;
-
-  --global-bg-color: var(--color-white);
-  --global-code-bg-color: #f3f4f6;
-  --global-text-color: #1a1a1a;
-  --global-text-color-light: #6c757d;
-  --global-theme-color: var(--user-accent-light, var(--color-purple));
-  --global-hover-color: var(--user-hover-light, var(--color-purple-dark));
-  --global-hover-text-color: var(--color-white);
-  --global-dropdown-hover-bg: var(--color-purple-dark);
-  --global-dropdown-hover-text: var(--color-white);
-  --global-footer-bg-color: var(--color-grey-dark);
-  --global-footer-text-color: var(--color-grey-light);
-  --global-footer-link-color: var(--color-white);
-  --global-distill-app-color: var(--color-grey);
-  --global-divider-color: rgba(0, 0, 0, 0.1);
-  --global-card-bg-color: #f8f9fa;
-  --global-highlight-color: var(--color-red-dark);
-  --global-back-to-top-bg-color: rgba(0, 0, 0, 0.4);
-  --global-back-to-top-text-color: var(--color-white);
-  --global-newsletter-bg-color: var(--color-white);
-  --global-newsletter-text-color: var(--color-black);
-
-  /* Callout / alert blocks */
-  --global-tip-block: #42b983;
-  --global-tip-block-bg: #e2f5ec;
-  --global-tip-block-text: #215d42;
-  --global-tip-block-title: #359469;
-  --global-warning-block: #e7c000;
-  --global-warning-block-bg: #fff8d8;
-  --global-warning-block-text: #6b5900;
-  --global-warning-block-title: #b29400;
-  --global-danger-block: #cc0000;
-  --global-danger-block-bg: #ffe0e0;
-  --global-danger-block-text: #660000;
-  --global-danger-block-title: #cc0000;
+  --navbar-height: 4.25rem;
+  --global-bg-color: #fafafa;
+  --global-card-bg-color: #f4f4f5;
+  --global-heading-color: #09090b;
+  --global-strong-color: #18181b;
+  --global-text-color: #52525b;
+  --global-text-color-light: #63636d;
+  --global-theme-color: var(--user-accent-light, #09090b);
+  --global-hover-color: var(--user-hover-light, #3f3f46);
+  --global-divider-color: rgba(9, 9, 11, 0.13);
+  --global-border-hover: rgba(9, 9, 11, 0.3);
+  --global-sheen: rgba(9, 9, 11, 0.04);
+  --global-nav-bg: rgba(250, 250, 250, 0.82);
+  --global-band-divider: rgba(9, 9, 11, 0.12);
+  --global-highlight-color: var(--global-strong-color);
+  --global-hover-text-color: var(--global-bg-color);
+  --global-code-bg-color: var(--global-card-bg-color);
+  --global-dropdown-hover-bg: var(--global-sheen);
+  --global-dropdown-hover-text: var(--global-heading-color);
+  --global-footer-bg-color: var(--global-bg-color);
+  --global-footer-text-color: var(--global-text-color-light);
+  --global-footer-link-color: var(--global-text-color);
+  --global-distill-app-color: var(--global-text-color);
+  --global-back-to-top-bg-color: var(--global-card-bg-color);
+  --global-back-to-top-text-color: var(--global-heading-color);
+  --global-newsletter-bg-color: var(--global-card-bg-color);
+  --global-newsletter-text-color: var(--global-text-color);
+  --global-tip-block: var(--global-border-hover);
+  --global-warning-block: var(--global-border-hover);
+  --global-danger-block: var(--global-border-hover);
+  --global-tip-block-bg: var(--global-card-bg-color);
+  --global-warning-block-bg: var(--global-card-bg-color);
+  --global-danger-block-bg: var(--global-card-bg-color);
+  --global-tip-block-text: var(--global-text-color);
+  --global-warning-block-text: var(--global-text-color);
+  --global-danger-block-text: var(--global-text-color);
+  --global-tip-block-title: var(--global-heading-color);
+  --global-warning-block-title: var(--global-heading-color);
+  --global-danger-block-title: var(--global-heading-color);
 }
-
-/* ─── Dark theme (Minimalist Deep-Space Sci-Fi) ──────────────────────────── */
 
 html[data-theme='dark'] {
   color-scheme: dark;
-
-  --global-bg-color: #070a0f;
-  --global-code-bg-color: #111827;
-  --global-text-color: #e2e8f0;
-  --global-text-color-light: #94a3b8;
-  --global-theme-color: var(--user-accent-dark, #38bdf8);
-  --global-hover-color: var(--user-hover-dark, #7dd3fc);
-  --global-hover-text-color: #070a0f;
-  --global-dropdown-hover-bg: rgba(56, 189, 248, 0.12);
-  --global-dropdown-hover-text: var(--global-text-color);
-  --global-footer-bg-color: #0b1018;
-  --global-footer-text-color: #94a3b8;
-  --global-footer-link-color: #38bdf8;
-  --global-distill-app-color: var(--global-text-color);
-  --global-divider-color: rgba(148, 163, 184, 0.16);
-  --global-card-bg-color: #0e141f;
-  --global-back-to-top-bg-color: rgba(56, 189, 248, 0.22);
-  --global-back-to-top-text-color: #e2e8f0;
-  --global-newsletter-bg-color: #0e141f;
-  --global-newsletter-text-color: #e2e8f0;
-
-  /* Callout / alert blocks */
-  --global-tip-block: #34d399;
-  --global-tip-block-bg: rgba(16, 185, 129, 0.12);
-  --global-tip-block-text: #d1fae5;
-  --global-tip-block-title: #6ee7b7;
-  --global-warning-block: #facc15;
-  --global-warning-block-bg: rgba(234, 179, 8, 0.12);
-  --global-warning-block-text: #fef9c3;
-  --global-warning-block-title: #fde047;
-  --global-danger-block: #f87171;
-  --global-danger-block-bg: rgba(239, 68, 68, 0.12);
-  --global-danger-block-text: #fee2e2;
-  --global-danger-block-title: #fca5a5;
+  --global-bg-color: #050507;
+  --global-card-bg-color: #0b0b0f;
+  --global-heading-color: #fafafa;
+  --global-strong-color: #f4f4f5;
+  --global-text-color: #a1a1aa;
+  --global-text-color-light: #71717a;
+  --global-theme-color: var(--user-accent-dark, #fafafa);
+  --global-hover-color: var(--user-hover-dark, #d4d4d8);
+  --global-divider-color: rgba(255, 255, 255, 0.09);
+  --global-border-hover: rgba(255, 255, 255, 0.24);
+  --global-band-divider: rgba(255, 255, 255, 0.08);
+  --global-sheen: rgba(255, 255, 255, 0.04);
+  --global-nav-bg: rgba(5, 5, 7, 0.78);
 }
 
-/* Subtle cold-cyan radial glow & 3% precision grid in dark mode */
-html[data-theme='dark'] body {
-  background-image:
-    radial-gradient(60% 32% at 50% 0%, rgba(56, 189, 248, 0.1), transparent 72%),
-    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
-  background-attachment: fixed;
+@media (max-width: 47.99rem) {
+  :root {
+    --navbar-height: 5.75rem;
+  }
 }
 
-html[data-theme='dark'] .navbar {
-  background-color: rgba(7, 10, 15, 0.82) !important;
-}
-
-html[data-theme='dark'] .card {
-  border-color: rgba(148, 163, 184, 0.14);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-html[data-theme='dark'] .card:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.08);
-}
-
-/* ─── Layout constants ───────────────────────────────────────────────────── */
-
-:root {
-  --navbar-height: 57px;
-}
-
-/* ─── Utility classes ────────────────────────────────────────────────────── */
-
-.only-light {
-  display: block;
-}
-.only-dark {
-  display: none;
-}
-
-html[data-theme='dark'] .only-light {
-  display: none;
-}
+.only-light,
 html[data-theme='dark'] .only-dark {
   display: block;
+}
+
+.only-dark,
+html[data-theme='dark'] .only-light {
+  display: none;
 }

@@ -1,15 +1,4 @@
----
-// ThemeToggle — simple light ↔ dark toggle.
-// Uses data-attributes so both desktop and mobile instances work correctly.
-// Initial state is set by the FOUC inline script in Base.astro (respects OS preference).
----
-
-<button
-  data-light-toggle
-  title="Toggle theme"
-  aria-label="Toggle theme"
-  style="padding: 0; border: 0; background-color: inherit; color: var(--global-text-color); width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"
->
+<button data-light-toggle type="button" title="Toggle theme" aria-label="Toggle theme">
   <!-- Moon icon: shown in light mode (click to go dark) -->
   <span data-light-toggle-icon="moon">
     <svg
@@ -29,7 +18,7 @@
   </span>
 
   <!-- Sun icon: shown in dark mode (click to go light) -->
-  <span data-light-toggle-icon="sun" style="display: none;">
+  <span data-light-toggle-icon="sun">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
@@ -55,51 +44,26 @@
   </span>
 </button>
 
+<style>
+  [data-light-toggle-icon] {
+    display: none;
+  }
+  :global(html[data-theme='dark']) [data-light-toggle-icon='sun'],
+  :global(html[data-theme='light']) [data-light-toggle-icon='moon'] {
+    display: block;
+  }
+</style>
+
 <script>
-  function updateIcons(theme: string) {
-    // Update icons on ALL toggle instances (desktop + mobile are both in the DOM)
-    document.querySelectorAll<HTMLElement>('[data-light-toggle-icon]').forEach((el) => {
-      const show =
-        (theme === 'dark' && el.getAttribute('data-light-toggle-icon') === 'sun') ||
-        (theme === 'light' && el.getAttribute('data-light-toggle-icon') === 'moon');
-      el.style.display = show ? 'inline-block' : 'none';
-    });
-  }
-
-  function applyTheme(theme: string) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    updateIcons(theme);
-  }
-
-  function toggle() {
-    // Read the APPLIED theme from the DOM — guarantees every click is visible
-    const current = document.documentElement.getAttribute('data-theme') ?? 'light';
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  }
-
-  function wire() {
-    document.querySelectorAll('[data-light-toggle]').forEach((btn) => {
-      btn.removeEventListener('click', toggle);
-      btn.addEventListener('click', toggle);
-    });
-  }
-
-  // Wire buttons and sync icons with the theme already applied by the FOUC script
-  wire();
-  updateIcons(document.documentElement.getAttribute('data-theme') ?? 'light');
-
-  // Re-wire after Astro View Transitions (soft navigation)
-  document.addEventListener('astro:after-swap', () => {
-    wire();
-    updateIcons(document.documentElement.getAttribute('data-theme') ?? 'light');
-  });
-
-  // Follow OS preference changes only when the user has no explicit stored preference
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-      document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-      updateIcons(e.matches ? 'dark' : 'light');
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('[data-light-toggle]')) return;
+    const root = document.documentElement;
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = root.dataset.themeSetting = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      /* The current page can still switch themes without storage. */
     }
   });
 </script>

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 
 test('homepage loads with author name in title', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/Albert Einstein/);
+  await expect(page).toHaveTitle(/Xuanjin Dong/);
   await expect(page.locator('main')).toBeVisible();
 });
 
@@ -26,10 +26,11 @@ test('projects page loads', async ({ page }) => {
   await expect(page).toHaveTitle(/projects/i);
 });
 
-test('cv page loads', async ({ page }) => {
+test('legacy cv URL leads to experience', async ({ page }) => {
   await page.goto('/cv/');
   await expect(page.locator('main')).toBeVisible();
-  await expect(page).toHaveTitle(/cv/i);
+  await expect(page).toHaveURL(/\/experience\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'EXPERIENCE' })).toBeVisible();
 });
 
 // ── Dark mode ─────────────────────────────────────────────────────────────────

@@ -115,8 +115,7 @@ No props.
 ---
 
 ### `ReadingProgress.astro`
-Thin progress bar at the top of the viewport showing scroll position. Only shown on
-blog posts when `site.features.progressBar` is `true`.
+Hairline beneath the navbar showing scroll position on every page when `site.features.progressBar` is `true`.
 
 No props.
 
