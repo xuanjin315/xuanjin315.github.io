@@ -58,7 +58,7 @@ describe('parseBibtex', () => {
     const bib = `@article{key1,
   title = {First},
   author = {Author},
-  year = {2023},
+  year = {2022},
 }
 @inproceedings{key2,
   title = {Second},

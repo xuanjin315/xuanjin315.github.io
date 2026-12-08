@@ -10,9 +10,14 @@ interface ExperienceEntry {
   summary: string;
 }
 
+interface ExperienceWithHighlights extends ExperienceEntry {
+  highlights: string[];
+}
+
 interface ExperienceData {
   education: (ExperienceEntry & { coursework?: string[]; honors?: string[] })[];
-  research: (ExperienceEntry & { highlights: string[] })[];
+  research: ExperienceWithHighlights[];
+  leadership: ExperienceWithHighlights[];
   capabilities: { group: string; items: string[] }[];
 }
 

@@ -157,7 +157,7 @@ socials: {
 
 The homepage hero uses the orbital sculpture in `src/components/HeroParticleField.astro`. The component renders a static version when WebGL is unavailable and honors reduced motion.
 
-Edit `src/data/about.mdx` for the opening research statement. Set the homepage labels, research topics, and visibility of the research and experience bands in `src/config/homepage.ts` (`site.homepage`). The experience preview uses the first education and research entries in `src/data/experience.yml`. The About page also reads:
+Edit `src/data/about.mdx` for the opening research statement. Set the homepage labels, research topics, and visibility of the research and experience bands in `src/config/homepage.ts` (`site.homepage`). The experience preview uses the first education, research, and leadership entries in `src/data/experience.yml`. The About page also reads:
 
 - **Announcements**: up to `site.announcements.limit` items from `src/content/announcements/`
 - **Latest posts**: up to `site.latestPosts.limit` posts from `src/content/posts/`
@@ -411,7 +411,7 @@ pages: {
 
 ## 8. Experience
 
-Edit `src/data/experience.yml` to update the experience page and its homepage preview. The first education and research entries appear on the homepage. Each entry has a title, role, location, period and summary. Research entries also have a list of highlights.
+Edit `src/data/experience.yml` to update the experience page and its homepage preview. The first entry in each of education, research, and leadership appears on the homepage. Each entry has a title, role, location, period and summary. Research and leadership entries also have a list of highlights.
 
 Add coursework and honors as lists under an education entry. Their headings appear when the lists contain items. The capabilities section uses groups of tags, each with a group name and an items list.
 

@@ -3,11 +3,10 @@
     "name": "Xuanjin Dong",
     "label": "Undergraduate Researcher",
     "email": "xd2472@nyu.edu",
-    "summary": "Undergraduate researcher at New York University working on NLP, mechanistic interpretability, and factual reliability in large language models.",
+    "summary": "Undergraduate at NYU Shanghai studying computer science and researching natural language processing and mechanistic interpretability.",
     "location": {
-      "city": "New York",
-      "region": "NY",
-      "countryCode": "US"
+      "city": "Shanghai",
+      "countryCode": "CN"
     },
     "profiles": [
       {
@@ -19,25 +18,75 @@
   },
   "education": [
     {
-      "institution": "New York University",
+      "institution": "New York University Shanghai (NYU Shanghai)",
+      "url": "https://shanghai.nyu.edu/",
       "area": "Computer Science",
-      "studyType": "Undergraduate",
-      "startDate": "2023"
+      "studyType": "B.S. (expected 2029)",
+      "startDate": "2025"
+    }
+  ],
+  "work": [
+    {
+      "name": "Undergraduate Research · NLP & Mechanistic Interpretability",
+      "position": "Student Researcher",
+      "location": "Shanghai, China",
+      "startDate": "2026",
+      "summary": "Since summer 2026, investigating internal computation, factual faithfulness, and context–prior conflicts in large language models.",
+      "highlights": [
+        "Study how cross-layer attention and feed-forward update dynamics govern factual allegiance along fixed generation trajectories.",
+        "Build large-scale, multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch.",
+        "Investigate training-free, localized activation steering and the empirical boundaries between predictive separability and causal controllability."
+      ]
+    },
+    {
+      "name": "NYU Shanghai Robotics Club",
+      "position": "President",
+      "location": "Shanghai, China",
+      "startDate": "2026",
+      "summary": "Leading student engineering teams, technical recruiting, and project execution in competitive robotics.",
+      "highlights": [
+        "Coordinate cross-functional subteams spanning perception, control, and embedded systems."
+      ]
+    },
+    {
+      "name": "RoboMaster Robotics Team",
+      "position": "Reinforcement Learning Contributor",
+      "location": "Shanghai, China",
+      "startDate": "2025",
+      "endDate": "2026",
+      "summary": "Applied reinforcement learning for autonomous control in competitive robotics tasks.",
+      "highlights": [
+        "Implemented, trained, and evaluated RL control policies in simulation and hardware integration workflows."
+      ]
     }
   ],
   "skills": [
     {
-      "name": "Research",
+      "name": "Research Focus",
       "keywords": [
         "Mechanistic Interpretability",
-        "LLM Factuality",
+        "LLM Factuality & Hallucination",
         "Knowledge Conflicts",
-        "Causal Steering"
+        "Causal Activation Steering"
       ]
     },
     {
-      "name": "Engineering",
-      "keywords": ["Python", "PyTorch", "Transformers"]
+      "name": "Systems & Engineering",
+      "keywords": [
+        "Python",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "Reinforcement Learning",
+        "Multi-GPU Evaluation"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English"
+    },
+    {
+      "language": "Mandarin Chinese"
     }
   ]
 }

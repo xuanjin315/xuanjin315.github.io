@@ -53,6 +53,7 @@ for (const viewport of [
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('.hero-band .section-eyebrow')).toHaveCount(0);
+    await expect(page.locator('.hero-band img:not([data-hero-field] img)')).toHaveCount(0);
     await expect(page.locator('.hero-scroll-cue')).toBeVisible();
     expect(fontRequests.length).toBeGreaterThan(0);
     expect(fontRequests.every((url) => new URL(url).origin === new URL(page.url()).origin)).toBe(

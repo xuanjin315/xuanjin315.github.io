@@ -1,39 +1,58 @@
 # RenderCV YAML format — https://docs.rendercv.com/
 cv:
   name: Xuanjin Dong
-  location: New York, NY
+  location: Shanghai, China
   email: xd2472@nyu.edu
   summary: >-
-    Undergraduate researcher at New York University focusing on natural language
-    processing, mechanistic interpretability, and factual reliability in large
-    language models.
+    Undergraduate at NYU Shanghai studying computer science and researching
+    natural language processing and mechanistic interpretability.
   social_networks:
     - network: GitHub
       username: xuanjin315
 
   sections:
     education:
-      - institution: New York University
-        area: Computer Science / Data Science
-        degree: Undergraduate
-        location: New York, NY
-        start_date: 2023
-        end_date: present
-
-    experience:
-      - company: Independent & Collaborative Research
-        position: Student Researcher
-        location: New York, NY
+      - institution: New York University Shanghai (NYU Shanghai)
+        area: Computer Science
+        degree: B.S.
+        location: Shanghai, China
         start_date: 2025
         end_date: present
         highlights:
-          - Studying cross-layer internal dynamics and attention--FFN competition in large language models
-          - Developing training-free single-site activation steering and rigorous multi-model evaluation benchmarks
+          - Focusing on machine learning, natural language processing, and computational systems (Expected 2029).
+
+    experience:
+      - company: Undergraduate Research · NLP & Mechanistic Interpretability
+        position: Student Researcher
+        location: Shanghai, China
+        start_date: 2026
+        end_date: present
+        highlights:
+          - Since summer 2026, investigating internal computation, factual faithfulness, and context–prior conflicts in large language models.
+          - Study how cross-layer attention and feed-forward update dynamics govern factual allegiance along fixed generation trajectories.
+          - Build large-scale, multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch.
+          - Investigate training-free, localized activation steering and the empirical boundaries between predictive separability and causal controllability.
+      - company: NYU Shanghai Robotics Club
+        position: President
+        location: Shanghai, China
+        start_date: 2026
+        end_date: present
+        highlights:
+          - Leading student engineering teams, technical recruiting, and project execution in competitive robotics.
+          - Coordinate cross-functional subteams spanning perception, control, and embedded systems.
+      - company: RoboMaster Robotics Team
+        position: Reinforcement Learning Contributor
+        location: Shanghai, China
+        start_date: 2025
+        end_date: 2026
+        highlights:
+          - Applied reinforcement learning for autonomous control in competitive robotics tasks.
+          - Implemented, trained, and evaluated RL control policies in simulation and hardware integration workflows.
 
     skills:
-      - label: Research Areas
-        details: Mechanistic Interpretability, LLM Factuality, Knowledge Conflicts, Causal Steering
-      - label: Engineering
-        details: Python, PyTorch, Hugging Face Transformers, Large-Scale GPU Evaluation
+      - label: Research Focus
+        details: Mechanistic Interpretability, LLM Factuality & Hallucination, Knowledge Conflicts, Causal Activation Steering
+      - label: Systems & Engineering
+        details: Python, PyTorch, Hugging Face Transformers, Reinforcement Learning, Multi-GPU Evaluation
       - label: Languages
         details: English, Mandarin Chinese

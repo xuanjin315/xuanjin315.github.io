@@ -88,7 +88,7 @@ import { withBase } from '@utils/base';
       vec3 phase = p.yzx * 1.8 + p.zxy * 0.65;
       p += 0.066 * (sin(phase + t) - sin(phase));
       p.yz = rotate(0.16 * sin(uTime * 0.52) + uMouse.y * 0.42) * p.yz;
-      p.xz = rotate(uTime * 0.42 + uMouse.x * 0.55) * p.xz;
+      p.xz = rotate(uTime * 0.21 + uMouse.x * 0.55) * p.xz;
       p.xy *= 1.0 + 0.02 * sin(t * 0.7);
       vec4 view = modelViewMatrix * vec4(p, 1.0);
       // Work in view space so the field meets the cursor on either rotating lobe.

@@ -38,7 +38,7 @@ export const site = {
 
   /** Site description. Used in meta tags. */
   description:
-    'Personal academic homepage of Xuanjin Dong — NLP, Mechanistic Interpretability, and LLM Factuality.',
+    'Personal academic homepage of Xuanjin Dong (NYU Shanghai) — NLP, Mechanistic Interpretability, and LLM Factuality.',
 
   /** Language code for the site. */
   lang: 'en',
@@ -59,16 +59,13 @@ export const site = {
      * Subtitle below your name on the about page.
      * HTML is supported.
      */
-    subtitle: `Undergraduate
-      &nbsp;·&nbsp;
-      <a href="https://www.nyu.edu/" target="_blank" rel="noopener noreferrer">New York University</a>,
-      New York`,
+    subtitle: `Undergraduate &nbsp;·&nbsp; <a href="https://shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Shanghai</a>, Shanghai`,
 
     /**
      * Address block below profile photo.
      * HTML is supported.
      */
-    moreInfo: `<p>New York, NY</p>`,
+    moreInfo: '<p>Shanghai, China</p>',
   },
 
   // ─── Social links ──────────────────────────────────────────────────────────
@@ -389,6 +386,18 @@ export const site = {
   // ─── Page copy ────────────────────────────────────────────────────────────
 
   pages: {
+    experience: {
+      title: 'Experience',
+      description: 'Education, research, and robotics leadership',
+      labels: {
+        education: 'Education',
+        research: 'Research',
+        leadership: 'Leadership & Robotics',
+        capabilities: 'Capabilities & Stack',
+        coursework: 'Coursework',
+        honors: 'Honors',
+      },
+    },
     projects: {
       /** Description shown below the "projects" heading on the projects page. */
       description: 'Selected research directions and open-source tools.',

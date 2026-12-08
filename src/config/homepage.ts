@@ -31,7 +31,7 @@ export const homepage = {
     ],
   },
   experience: {
-    /** Show a preview of the first education and research entries. */
+    /** Show a preview of the first education, research, and leadership entries. */
     enabled: true,
     index: '02',
     heading: 'Experience',

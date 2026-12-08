@@ -1,35 +1,52 @@
 education:
-  - title: New York University
-    role: Undergraduate
-    location: New York, NY
-    period: 2023–present
-    summary: Studying computer science and data science.
+  - title: New York University Shanghai (NYU Shanghai)
+    role: Undergraduate · B.S. in Computer Science
+    location: Shanghai, China
+    period: 2025–present
+    summary: Focusing on machine learning, natural language processing, and computational systems (Expected 2029).
     coursework: []
     honors: []
 
 research:
-  - title: Independent & Collaborative Research
+  - title: Undergraduate Research · NLP & Mechanistic Interpretability
     role: Student Researcher
-    location: New York, NY
-    period: 2025–present
-    summary: Research in natural language processing and mechanistic interpretability.
+    location: Shanghai, China
+    period: Summer 2026–present
+    summary: Investigating internal computation, factual faithfulness, and context–prior conflicts in large language models.
     highlights:
-      - Trace how information from attention and feed-forward layers shapes a model’s answer.
-      - Build multi-model benchmarks to study what happens when evidence in a prompt conflicts with learned knowledge.
-      - Test whether steering activations at a single site can change an answer without retraining the model.
+      - Study how cross-layer attention and feed-forward update dynamics govern factual allegiance along fixed generation trajectories.
+      - Build large-scale, multi-model evaluation and probing pipelines across open-weight LLMs in PyTorch.
+      - Investigate training-free, localized activation steering and the empirical boundaries between predictive separability and causal controllability.
+
+leadership:
+  - title: NYU Shanghai Robotics Club
+    role: President
+    location: Shanghai, China
+    period: 2026–present
+    summary: Leading student engineering teams, technical recruiting, and project execution in competitive robotics.
+    highlights:
+      - Coordinate cross-functional subteams spanning perception, control, and embedded systems.
+  - title: RoboMaster Robotics Team
+    role: Reinforcement Learning Contributor
+    location: Shanghai, China
+    period: 2025–2026
+    summary: Applied reinforcement learning for autonomous control in competitive robotics tasks.
+    highlights:
+      - Implemented, trained, and evaluated RL control policies in simulation and hardware integration workflows.
 
 capabilities:
   - group: Research Focus
     items:
       - Mechanistic Interpretability
-      - LLM Factuality
+      - LLM Factuality & Hallucination
       - Knowledge Conflicts
-      - Causal Steering
-  - group: Systems & Frameworks
+      - Causal Activation Steering
+  - group: Systems & Engineering
     items:
       - Python
       - PyTorch
-      - Transformers
+      - Hugging Face Transformers
+      - Reinforcement Learning
       - Multi-GPU Evaluation
   - group: Languages
     items:

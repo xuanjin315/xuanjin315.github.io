@@ -31,7 +31,11 @@ const posts = site.latestPosts.enabled
 const papers = site.selectedPapers.enabled
   ? parseBibtex(bibRaw).filter((entry) => getBoolField(entry, 'selected'))
   : [];
-const preview = [...experience.education.slice(0, 1), ...experience.research.slice(0, 1)];
+const preview = [
+  ...experience.education.slice(0, 1),
+  ...experience.research.slice(0, 1),
+  ...experience.leadership.slice(0, 1),
+];
 const scrollTarget = [
   home.research.enabled && 'research-heading',
   home.experience.enabled && preview.length > 0 && 'experience-heading',
@@ -165,7 +169,7 @@ const topicMarks = [
             </ol>
             <a class="detail-link" href={`${base}/experience/`}>
               {home.experience.link}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -301,6 +305,9 @@ const topicMarks = [
   }
   .statement :global(p) {
     margin: 0;
+  }
+  .statement :global(p + p) {
+    margin-top: 0.85rem;
   }
   .hero-actions {
     display: flex;
@@ -505,9 +512,9 @@ const topicMarks = [
   }
   @media (max-width: 47.99rem) {
     .hero-band {
-      --hero-art-height: clamp(12rem, 53vw, 16rem);
-      --hero-art-bottom: 3.25rem;
-      padding-top: clamp(2.5rem, 5.6svh, 4rem);
+      --hero-art-height: clamp(10.5rem, 44vw, 16rem);
+      --hero-art-bottom: 3.4rem;
+      padding-top: 1.5rem;
     }
     .hero-band.with-field {
       padding-bottom: calc(var(--hero-art-height) + var(--hero-art-bottom) + 1rem);
@@ -518,6 +525,15 @@ const topicMarks = [
     .hero-title {
       width: auto;
       text-wrap: balance;
+    }
+    .hero-rule {
+      margin-block: 0.75rem;
+    }
+    .statement :global(p) {
+      line-height: 1.55;
+    }
+    .hero-actions {
+      margin-top: 1.1rem;
     }
     .hero-copy {
       width: 100%;
