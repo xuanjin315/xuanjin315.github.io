@@ -1,7 +1,7 @@
 ---
 import BibSearch from '@components/publications/BibSearch.tsx';
 import { site } from '@config/site';
-import Page from '@layouts/Page.astro';
+import IndexPage from '@layouts/IndexPage.astro';
 import type { CoauthorMap } from '@utils/authors';
 import { withBase } from '@utils/base';
 import { getAuthors, getTitle, getVenue, parseBibtex } from '@utils/bibtex';
@@ -32,7 +32,7 @@ const scholarUserId = site.socials.scholar_userid ?? '';
 const badges = site.publications.badges;
 ---
 
-<Page title="Publications" description={`Publications by ${site.author.name}`}>
+<IndexPage title="Publications" description={`Publications by ${site.author.name}`}>
   <!-- Highwire Press citation meta tags — required for Google Scholar indexing -->
   <Fragment slot="head">
     {
@@ -65,12 +65,8 @@ const badges = site.publications.badges;
       })
     }
   </Fragment>
-  <div class="publication-page">
-    <header class="post-header" data-reveal="hero">
-      <h1 class="post-title">PUBLICATIONS</h1>
-    </header>
-
-    <article class="publication-list" data-reveal>
+  <div class="index-band">
+    <div class="page-container publication-list" data-reveal>
       {
         entries.length > 0 ? (
           <BibSearch
@@ -89,33 +85,42 @@ const badges = site.publications.badges;
             badges={badges}
           />
         ) : (
-          <p class="section-eyebrow publication-note">{labels.forthcoming}</p>
+          <p class="index-cell section-eyebrow publication-note">{labels.forthcoming}</p>
         )
       }
-    </article>
+    </div>
   </div>
-</Page>
+</IndexPage>
 
 {showAltmetric && <script is:inline src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" />}
 
 {showDimensions && <script is:inline async src="https://badge.dimensions.ai/badge.js" />}
 
 <style>
-  .publication-page {
-    padding-top: clamp(1.5rem, 5vw, 4.25rem);
-  }
-
-  .post-header {
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .publication-list {
-    padding-block: clamp(2.5rem, 6vw, 5.5rem);
-    border-top: 1px solid var(--global-divider-color);
-  }
-
   .publication-note {
-    color: var(--global-text-color);
     line-height: 1.85;
+  }
+
+  .publication-list :global(.publications) {
+    margin-top: 0;
+  }
+
+  .publication-list :global(h2.year) {
+    color: var(--global-strong-color);
+    border-color: var(--global-band-divider);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .publication-list :global(.bibliography > li) {
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    margin: 0;
+    border: 1px solid var(--global-grid-line);
+    background: var(--global-card-bg-color);
+  }
+
+  .publication-list :global(.bibliography > li + li) {
+    border-top: 0;
   }
 </style>

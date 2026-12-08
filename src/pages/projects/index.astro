@@ -1,7 +1,7 @@
 ---
 import ProjectCard from '@components/projects/ProjectCard.astro';
 import { site } from '@config/site';
-import Page from '@layouts/Page.astro';
+import IndexPage from '@layouts/IndexPage.astro';
 import { getCollection } from 'astro:content';
 
 const projects = (await getCollection('projects')).sort(
@@ -18,18 +18,31 @@ for (const project of projects) {
 }
 ---
 
-<Page title="Projects" description={`Projects by ${site.author.name}`}>
-  <div class="project-page">
-    <header class="post-header" data-reveal="hero">
-      <h1 class="post-title">PROJECTS</h1>
-      <p class="post-description">{site.pages.projects.description}</p>
-    </header>
-    {projects.length === 0 && <p>No projects yet.</p>}
-    {
-      Array.from(groups, ([category, entries]) => (
-        <div class="project-group">
+<IndexPage
+  title="Projects"
+  description={`Projects by ${site.author.name}`}
+  introduction={site.pages.projects.description}
+>
+  {
+    projects.length === 0 && (
+      <div class="index-band">
+        <div class="page-container">
+          <p class="index-cell" data-reveal>
+            No projects yet.
+          </p>
+        </div>
+      </div>
+    )
+  }
+  {
+    Array.from(groups, ([category, entries], index) => (
+      <div class="index-band">
+        <div class:list={['page-container', { 'index-columns': category }]}>
           {category && (
-            <h2 id={category} class="section-eyebrow" data-reveal>
+            <h2 id={category} class="section-heading" data-reveal>
+              <span class="section-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               {category}
             </h2>
           )}
@@ -39,10 +52,10 @@ for (const project of projects) {
             ))}
           </div>
         </div>
-      ))
-    }
-  </div>
-</Page>
+      </div>
+    ))
+  }
+</IndexPage>
 
 <script>
   // Fetch GitHub star counts from the API
@@ -72,41 +85,10 @@ for (const project of projects) {
 </script>
 
 <style>
-  .project-page {
-    padding-top: clamp(1.5rem, 5vw, 4.25rem);
-  }
-
-  .post-header {
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .post-description {
-    margin: 0.8rem 0 0;
-    color: var(--global-text-color);
-  }
-
-  .project-group {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 1.5rem clamp(2rem, 6vw, 7rem);
-    padding-block: clamp(2.5rem, 6vw, 5.5rem);
-    border-top: 1px solid var(--global-divider-color);
-  }
-
   .project-list {
     display: grid;
-    grid-column: 2;
-    align-content: start;
-    gap: 1rem;
-  }
-
-  @media (max-width: 700px) {
-    .project-group {
-      grid-template-columns: 1fr;
-    }
-
-    .project-list {
-      grid-column: 1;
-    }
+    gap: 1px;
+    border: 1px solid var(--global-grid-line);
+    background: var(--global-grid-line);
   }
 </style>

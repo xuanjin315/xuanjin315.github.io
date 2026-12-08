@@ -2,7 +2,13 @@
   color-scheme: light;
   --navbar-height: 4.25rem;
   --global-bg-color: #fafafa;
-  --global-card-bg-color: #f4f4f5;
+  --global-section-alt: #f4f4f5;
+  --global-card-bg-color: #ffffff;
+  --global-card-hover-bg: #ededf0;
+  --global-grid-cell: #ffffff;
+  --global-grid-line: rgba(9, 9, 11, 0.18);
+  --global-badge-border: rgba(9, 9, 11, 0.28);
+  --global-eyebrow-color: #52525b;
   --global-heading-color: #09090b;
   --global-strong-color: #18181b;
   --global-text-color: #52525b;
@@ -43,19 +49,25 @@
 
 html[data-theme='dark'] {
   color-scheme: dark;
-  --global-bg-color: #050507;
-  --global-card-bg-color: #0b0b0f;
-  --global-heading-color: #fafafa;
+  --global-bg-color: #000000;
+  --global-section-alt: #08080b;
+  --global-card-bg-color: #101016;
+  --global-card-hover-bg: #16161f;
+  --global-grid-cell: #0d0d12;
+  --global-grid-line: rgba(255, 255, 255, 0.18);
+  --global-badge-border: rgba(255, 255, 255, 0.28);
+  --global-eyebrow-color: #a1a1aa;
+  --global-heading-color: #ffffff;
   --global-strong-color: #f4f4f5;
-  --global-text-color: #a1a1aa;
-  --global-text-color-light: #71717a;
+  --global-text-color: #b4b4be;
+  --global-text-color-light: #92929e;
   --global-theme-color: var(--user-accent-dark, #fafafa);
   --global-hover-color: var(--user-hover-dark, #d4d4d8);
-  --global-divider-color: rgba(255, 255, 255, 0.09);
-  --global-border-hover: rgba(255, 255, 255, 0.24);
-  --global-band-divider: rgba(255, 255, 255, 0.08);
+  --global-divider-color: rgba(255, 255, 255, 0.16);
+  --global-border-hover: rgba(255, 255, 255, 0.44);
+  --global-band-divider: rgba(255, 255, 255, 0.22);
   --global-sheen: rgba(255, 255, 255, 0.04);
-  --global-nav-bg: rgba(5, 5, 7, 0.78);
+  --global-nav-bg: rgba(0, 0, 0, 0.82);
 }
 
 @media (max-width: 47.99rem) {

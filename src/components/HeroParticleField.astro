@@ -1,0 +1,326 @@
+---
+import { withBase } from '@utils/base';
+---
+
+<div class="hero-field" data-hero-field data-renderer="static" aria-hidden="true">
+  <div class="hero-field-stage">
+    <img src={withBase('/assets/img/hero-manifold.svg')} alt="" width="485" height="360" />
+    <canvas></canvas>
+  </div>
+</div>
+
+<style>
+  .hero-field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  }
+  .hero-field-stage {
+    position: absolute;
+    inset-block: 2% 4%;
+    left: 50%;
+    width: min(50%, 42rem);
+  }
+  .hero-field-stage > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .hero-field canvas,
+  .hero-field[data-renderer='webgl'] img {
+    visibility: hidden;
+  }
+  .hero-field[data-renderer='webgl'] canvas {
+    visibility: visible;
+  }
+  .hero-field::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--global-bg-color) 36%, transparent 62%);
+  }
+  :global(html[data-theme='light']) .hero-field {
+    mix-blend-mode: multiply;
+  }
+  :global(html[data-theme='light']) .hero-field-stage {
+    filter: invert(1) grayscale(1);
+  }
+  @media (max-width: 47.99rem) {
+    .hero-field-stage {
+      inset: auto 0 1.5rem;
+      width: 100%;
+      height: var(--hero-art-height, 14rem);
+    }
+    .hero-field::after {
+      background: none;
+    }
+  }
+</style>
+
+<script>
+  import { cameraDistance, createManifold, fieldHeight, fieldWidth } from '@utils/hero-manifold';
+  import type * as Three from 'three';
+
+  const vertexShader = `
+    uniform float uTime;
+    uniform vec2 uMouse;
+    uniform float uPixelRatio;
+    attribute float aMagnitude;
+    varying vec3 vColor;
+    varying float vAlpha;
+    varying float vFocus;
+
+    mat2 rotate(float angle) {
+      float c = cos(angle), s = sin(angle);
+      return mat2(c, s, -s, c);
+    }
+    void main() {
+      vec3 p = position;
+      float t = uTime * 0.16;
+      // A curl of three periodic components moves the surface without resampling it.
+      vec3 phase = p.yzx * 1.8 + p.zxy * 0.65;
+      p += 0.066 * (sin(phase + t) - sin(phase));
+      p.yz = rotate(0.055 * sin(t) + uMouse.y * 0.13) * p.yz;
+      p.xz = rotate(0.12 * sin(t * 0.57) + uMouse.x * 0.17) * p.xz;
+      p.xy *= 1.0 + 0.02 * sin(t * 0.7);
+      vec4 view = modelViewMatrix * vec4(p, 1.0);
+      float depth = clamp(6.2 / -view.z, 0.75, 1.40);
+      vFocus = smoothstep(-1.2, 0.95, p.z);
+      vAlpha = mix(0.40, 1.0, vFocus) * mix(0.55, 1.0, aMagnitude);
+      vColor = color;
+      gl_PointSize = uPixelRatio * depth * (2.3 + 2.7 * aMagnitude + 0.65 * (1.0 - vFocus));
+      gl_Position = projectionMatrix * view;
+    }`;
+  const fragmentShader = `
+    varying vec3 vColor;
+    varying float vAlpha;
+    varying float vFocus;
+
+    void main() {
+      vec2 delta = gl_PointCoord * 2.0 - 1.0;
+      float r2 = dot(delta, delta);
+      if (r2 >= 1.0) discard;
+      float optical = exp(-mix(3.2, 4.8, vFocus) * r2) * (1.0 - smoothstep(0.72, 1.0, r2));
+      gl_FragColor = vec4(vColor, optical * vAlpha);
+    }`;
+
+  // Keep the initial page and the async GPU chunk free of unused Three.js exports.
+  async function loadThree() {
+    const {
+      AdditiveBlending,
+      BufferAttribute,
+      BufferGeometry,
+      PerspectiveCamera,
+      Points,
+      Scene,
+      ShaderMaterial,
+      Vector2,
+      WebGLRenderer,
+    } = await import('three');
+    return {
+      AdditiveBlending,
+      BufferAttribute,
+      BufferGeometry,
+      PerspectiveCamera,
+      Points,
+      Scene,
+      ShaderMaterial,
+      Vector2,
+      WebGLRenderer,
+    };
+  }
+
+  function makeGeometry(THREE: Awaited<ReturnType<typeof loadThree>>, compact: boolean) {
+    const { positions, colors, magnitudes } = createManifold(compact);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3, true));
+    geometry.setAttribute('aMagnitude', new THREE.BufferAttribute(magnitudes, 1));
+    return geometry;
+  }
+
+  async function mount(root: HTMLElement, signal: AbortSignal) {
+    if (
+      !('WebGL2RenderingContext' in window) ||
+      !('IntersectionObserver' in window) ||
+      !('ResizeObserver' in window)
+    )
+      return;
+    const canvas = root.querySelector('canvas')!;
+    const stage = canvas.parentElement!;
+    const compact = window.matchMedia('(max-width: 47.99rem)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hero = root.parentElement!;
+
+    let THREE: Awaited<ReturnType<typeof loadThree>>;
+    try {
+      THREE = await loadThree();
+    } catch {
+      return;
+    }
+    if (signal.aborted) return;
+    let renderer: Three.WebGLRenderer;
+    let context: WebGL2RenderingContext | null = null;
+    try {
+      context = canvas.getContext('webgl2', {
+        alpha: false,
+        antialias: false,
+        powerPreference: 'low-power',
+      });
+      if (!context) return;
+      renderer = new THREE.WebGLRenderer({ canvas, context, alpha: false });
+    } catch {
+      context?.getExtension('WEBGL_lose_context')?.loseContext();
+      return;
+    }
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    camera.position.z = cameraDistance;
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2() },
+      uPixelRatio: { value: 1 },
+    };
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader,
+      fragmentShader,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const points = new THREE.Points(makeGeometry(THREE, compact.matches), material);
+    scene.add(points);
+    const mouse = new THREE.Vector2();
+    let frame = 0;
+    let previousTime = 0;
+    let visible = false;
+    let contextLost = false;
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+    }
+    function draw(now: number) {
+      frame = 0;
+      if (!visible || document.hidden || contextLost || signal.aborted) return;
+      const seconds = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
+      previousTime = now;
+      uniforms.uTime.value += seconds;
+      uniforms.uMouse.value.lerp(mouse, 1 - Math.exp(-4 * seconds));
+      renderer.render(scene, camera);
+      if (root.dataset.renderer !== 'webgl') root.dataset.renderer = 'webgl';
+      if (!reduced.matches) frame = requestAnimationFrame(draw);
+    }
+    function refresh() {
+      stop();
+      if (visible && !document.hidden && !contextLost) frame = requestAnimationFrame(draw);
+    }
+    function size() {
+      const width = Math.max(stage.clientWidth, 1);
+      const height = Math.max(stage.clientHeight, 1);
+      const scale = Math.min(width / fieldWidth, height / fieldHeight);
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      uniforms.uPixelRatio.value = dpr;
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.fov = (2 * Math.atan(height / (2 * scale * cameraDistance)) * 180) / Math.PI;
+      camera.updateProjectionMatrix();
+      refresh();
+    }
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    visibility.observe(hero);
+    const resize = new ResizeObserver(size);
+    resize.observe(stage);
+    size();
+    compact.addEventListener(
+      'change',
+      () => {
+        points.geometry.dispose();
+        points.geometry = makeGeometry(THREE, compact.matches);
+        refresh();
+      },
+      { signal },
+    );
+    reduced.addEventListener('change', refresh, { signal });
+    document.addEventListener('visibilitychange', refresh, { signal });
+    window.addEventListener('resize', size, { signal });
+    hero.addEventListener(
+      'pointermove',
+      (event) => {
+        if (reduced.matches || event.pointerType !== 'mouse') return;
+        const bounds = hero.getBoundingClientRect();
+        mouse.set(
+          (2 * (event.clientX - bounds.left)) / bounds.width - 1,
+          1 - (2 * (event.clientY - bounds.top)) / bounds.height,
+        );
+      },
+      { signal, passive: true },
+    );
+    hero.addEventListener('pointerleave', () => mouse.set(0, 0), { signal });
+    canvas.addEventListener(
+      'webglcontextlost',
+      (event) => {
+        event.preventDefault();
+        contextLost = true;
+        root.dataset.renderer = 'static';
+        stop();
+      },
+      { signal },
+    );
+    canvas.addEventListener(
+      'webglcontextrestored',
+      () => {
+        contextLost = false;
+        size();
+      },
+      { signal },
+    );
+    signal.addEventListener(
+      'abort',
+      () => {
+        stop();
+        visibility.disconnect();
+        resize.disconnect();
+        points.geometry.dispose();
+        material.dispose();
+        renderer.dispose();
+        renderer.forceContextLoss();
+        root.dataset.renderer = 'static';
+      },
+      { once: true },
+    );
+  }
+
+  let active: HTMLElement | null = null;
+  let lifetime: AbortController | undefined;
+  function unmount() {
+    lifetime?.abort();
+    active = null;
+  }
+  function startPage() {
+    const root = document.querySelector<HTMLElement>('[data-hero-field]');
+    if (root === active) return;
+    unmount();
+    if (!root) return;
+    active = root;
+    lifetime = new AbortController();
+    void mount(root, lifetime.signal);
+  }
+  startPage();
+  document.addEventListener('astro:before-swap', unmount);
+  document.addEventListener('astro:page-load', startPage);
+</script>

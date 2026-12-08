@@ -10,8 +10,8 @@ export const homepage = {
   research: {
     /** Show the research focus cards on the homepage. */
     enabled: true,
-    label: '01  Research',
-    heading: 'Research interests',
+    index: '01',
+    heading: 'Research',
     topics: [
       {
         title: 'Mechanistic Interpretability',
@@ -33,10 +33,10 @@ export const homepage = {
   experience: {
     /** Show a preview of the first education and research entries. */
     enabled: true,
-    label: '02  Experience',
-    heading: 'Education & research',
+    index: '02',
+    heading: 'Experience',
     link: 'View full experience',
   },
-  updates: { label: '03  Updates', heading: 'Announcements', posts: 'Latest posts' },
-  publications: { label: '04  Publications', heading: 'Selected work' },
+  updates: { index: '03', heading: 'Updates', posts: 'Latest posts' },
+  publications: { index: '04', heading: 'Publications' },
 } as const;

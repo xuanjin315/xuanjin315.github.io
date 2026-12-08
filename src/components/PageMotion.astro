@@ -71,7 +71,7 @@ import { site } from '@config/site';
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const element = entry.target as HTMLElement;
-          const parent = element.parentElement;
+          const parent = element.closest('[data-reveal-group]') ?? element.parentElement;
           const index = siblings.get(parent) ?? 0;
           siblings.set(parent, index + 1);
           element.style.setProperty('--reveal-delay', `${index * 60}ms`);

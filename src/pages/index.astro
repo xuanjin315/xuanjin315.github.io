@@ -1,4 +1,5 @@
 ---
+import HeroParticleField from '@components/HeroParticleField.astro';
 import { site } from '@config/site';
 import AboutContent from '@data/about.mdx';
 import { experience } from '@data/experience';
@@ -45,7 +46,11 @@ const topicMarks = [
 ---
 
 <Base isHome>
-  <header class="hero-band" data-reveal="hero">
+  <header
+    class:list={['hero-band', { 'with-field': site.features.editorialMotion }]}
+    data-reveal="hero"
+  >
+    {site.features.editorialMotion && <HeroParticleField />}
     <div class="page-container hero-layout">
       <div class="hero-copy">
         <p class="section-eyebrow">{home.eyebrow}</p>
@@ -76,45 +81,39 @@ const topicMarks = [
           <a class="action" href={`${base}/publications/`}>{home.actions.publications}</a>
         </div>
       </div>
-      <img
-        class="hero-avatar"
-        src={`${base}${author.avatar}`}
-        width="480"
-        height="348"
-        alt=""
-        fetchpriority="high"
-      />
     </div>
   </header>
 
   {
     home.research.enabled && (
-      <section class="band" aria-labelledby="research-heading">
-        <div class="page-container split-layout">
-          <header data-reveal>
-            <p class="section-eyebrow">{home.research.label}</p>
-            <h2 class="section-heading" id="research-heading">
-              {home.research.heading}
-            </h2>
-          </header>
-          <div class="research-cards">
+      <section class="band alternate" aria-labelledby="research-heading">
+        <div class="page-container">
+          <h2 class="section-heading" id="research-heading" data-reveal>
+            <span class="section-index" aria-hidden="true">
+              {home.research.index}
+            </span>
+            {home.research.heading}
+          </h2>
+          <div class="research-cards" data-reveal-group>
             {home.research.topics.map((topic, index) => (
-              <article class="research-card" data-reveal>
-                <svg
-                  class="topic-mark"
-                  aria-hidden="true"
-                  viewBox="0 0 24 26"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <path d={topicMarks[index % topicMarks.length]} />
-                </svg>
-                <div>
-                  <h3>{topic.title}</h3>
-                  <p>{topic.summary}</p>
+              <article class="research-card">
+                <div class="research-card-content" data-reveal>
+                  <svg
+                    class="topic-mark"
+                    aria-hidden="true"
+                    viewBox="0 0 24 26"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d={topicMarks[index % topicMarks.length]} />
+                  </svg>
+                  <div>
+                    <h3>{topic.title}</h3>
+                    <p>{topic.summary}</p>
+                  </div>
                 </div>
               </article>
             ))}
@@ -128,12 +127,12 @@ const topicMarks = [
     home.experience.enabled && preview.length > 0 && (
       <section class="band" aria-labelledby="experience-heading">
         <div class="page-container split-layout">
-          <header data-reveal>
-            <p class="section-eyebrow">{home.experience.label}</p>
-            <h2 class="section-heading" id="experience-heading">
-              {home.experience.heading}
-            </h2>
-          </header>
+          <h2 class="section-heading" id="experience-heading" data-reveal>
+            <span class="section-index" aria-hidden="true">
+              {home.experience.index}
+            </span>
+            {home.experience.heading}
+          </h2>
           <div>
             <ol class="entry-list">
               {preview.map((entry) => (
@@ -160,17 +159,17 @@ const topicMarks = [
   }
 
   {
-    (updates.length > 0 || posts.length > 0 || site.selectedPapers.enabled) && (
-      <div class="band">
-        <div class="page-container closing-layout">
-          {(updates.length > 0 || posts.length > 0) && (
-            <section aria-labelledby="updates-heading">
-              <header data-reveal>
-                <p class="section-eyebrow">{home.updates.label}</p>
-                <h2 class="section-heading" id="updates-heading">
-                  {home.updates.heading}
-                </h2>
-              </header>
+    (updates.length > 0 || posts.length > 0) && (
+      <section class="band alternate" aria-labelledby="updates-heading">
+        <div class="page-container split-layout">
+          <h2 class="section-heading" id="updates-heading" data-reveal>
+            <span class="section-index" aria-hidden="true">
+              {home.updates.index}
+            </span>
+            {home.updates.heading}
+          </h2>
+          <div>
+            {updates.length > 0 && (
               <ul class:list={['entry-list', site.announcements.scrollable && 'scrollable-list']}>
                 {updates.map(({ date, Content }) => (
                   <li class="entry update" data-reveal>
@@ -183,87 +182,94 @@ const topicMarks = [
                   </li>
                 ))}
               </ul>
-              {posts.length > 0 && (
-                <>
-                  <h3 class="posts-heading">{home.updates.posts}</h3>
-                  <ul class:list={['entry-list', site.latestPosts.scrollable && 'scrollable-list']}>
-                    {posts.map(({ id, data }) => (
-                      <li class="entry update" data-reveal>
-                        <time class="metadata" datetime={data.date.toISOString()}>
-                          {dateFormat.format(data.date)}
-                        </time>
-                        <a href={`${base}/blog/${id}/`}>{data.title}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </section>
-          )}
-          {site.selectedPapers.enabled && (
-            <section aria-labelledby="publications-heading">
-              <header data-reveal>
-                <p class="section-eyebrow">{home.publications.label}</p>
-                <h2 class="section-heading" id="publications-heading">
-                  {home.publications.heading}
-                </h2>
-              </header>
-              {papers.length ? (
-                <ol class="entry-list">
-                  {papers.map((paper) => {
-                    const url =
-                      paper.fields.html ||
-                      (paper.fields.doi && `https://doi.org/${paper.fields.doi}`);
-                    return (
-                      <li class="paper" data-reveal>
-                        <h3>{url ? <a href={url}>{getTitle(paper)}</a> : getTitle(paper)}</h3>
-                        <p>{getAuthors(paper)}</p>
-                        <p class="metadata">
-                          {[getVenue(paper), getYear(paper)].filter(Boolean).join(' · ')}
-                        </p>
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : (
-                <p class="publication-note metadata" data-reveal>
-                  {site.publications.labels.forthcoming}
-                </p>
-              )}
-            </section>
+            )}
+            {posts.length > 0 && (
+              <>
+                <h3 class="posts-heading">{home.updates.posts}</h3>
+                <ul class:list={['entry-list', site.latestPosts.scrollable && 'scrollable-list']}>
+                  {posts.map(({ id, data }) => (
+                    <li class="entry update" data-reveal>
+                      <time class="metadata" datetime={data.date.toISOString()}>
+                        {dateFormat.format(data.date)}
+                      </time>
+                      <a href={`${base}/blog/${id}/`}>{data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    site.selectedPapers.enabled && (
+      <section class="band" aria-labelledby="publications-heading">
+        <div class="page-container split-layout">
+          <h2 class="section-heading" id="publications-heading" data-reveal>
+            <span class="section-index" aria-hidden="true">
+              {home.publications.index}
+            </span>
+            {home.publications.heading}
+          </h2>
+          {papers.length ? (
+            <ol class="entry-list">
+              {papers.map((paper) => {
+                const url =
+                  paper.fields.html || (paper.fields.doi && `https://doi.org/${paper.fields.doi}`);
+                return (
+                  <li class="paper" data-reveal>
+                    <h3>{url ? <a href={url}>{getTitle(paper)}</a> : getTitle(paper)}</h3>
+                    <p>{getAuthors(paper)}</p>
+                    <p class="metadata">
+                      {[getVenue(paper), getYear(paper)].filter(Boolean).join(' · ')}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p class="publication-note metadata" data-reveal>
+              {site.publications.labels.forthcoming}
+            </p>
           )}
         </div>
-      </div>
+      </section>
     )
   }
 </Base>
 
 <style>
-  .hero-band,
-  .band {
-    padding-block: clamp(5rem, 7vw, 6rem);
-  }
-  .band {
-    border-top: 1px solid var(--global-band-divider);
-  }
-  .hero-layout,
-  .split-layout,
-  .closing-layout {
+  .hero-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
-    align-items: start;
-    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    min-height: clamp(28rem, 35vw, 31.5rem);
+    padding-block: 4.5rem;
+    background: var(--global-bg-color);
   }
   .hero-layout {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: center;
+    position: relative;
+    z-index: 1;
   }
   .hero-copy {
+    width: min(56%, 38rem);
     container-type: inline-size;
   }
-  .hero-avatar {
-    display: block;
-    width: 100%;
-    height: auto;
+  .band {
+    padding-block: 4.5rem;
+    border-top: 1px solid var(--global-band-divider);
+    background: var(--global-bg-color);
+  }
+  .band.alternate {
+    background: var(--global-section-alt);
+  }
+  .hero-copy .section-eyebrow {
+    text-wrap: balance;
   }
   .hero-title {
     margin-block: 1.1rem 1.35rem;
@@ -332,36 +338,38 @@ const topicMarks = [
     line-height: 1;
   }
   .split-layout {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr);
-  }
-  .section-eyebrow {
-    white-space: pre-wrap;
-    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
   }
   .section-heading {
-    margin: 0.8rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0;
   }
   .research-cards {
     display: grid;
-    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 1.9rem;
+    border: 1px solid var(--global-grid-line);
+    background: var(--global-grid-line);
   }
   .research-card {
-    display: grid;
-    grid-template-columns: 1.65rem minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: start;
-    padding: 1.4rem 1.5rem;
-    background: var(--global-card-bg-color);
-    border: 1px solid var(--global-divider-color);
-    border-radius: 5px;
+    padding: 1.75rem;
+    background: var(--global-grid-cell);
+    transition: background-color 0.18s;
   }
   .research-card:hover {
-    border-color: var(--global-border-hover);
+    background: var(--global-card-hover-bg);
   }
   .topic-mark {
-    width: 1.65rem;
-    height: 1.8rem;
-    color: var(--global-text-color);
+    width: 1.6rem;
+    height: 1.75rem;
+    margin-bottom: 1.65rem;
+    color: var(--global-strong-color);
   }
   .research-card p,
   .entry p,
@@ -369,18 +377,20 @@ const topicMarks = [
     margin: 0.25rem 0 0;
   }
   .entry-list {
+    border: 1px solid var(--global-divider-color);
+    background: var(--global-card-bg-color);
     list-style: none;
     margin: 0;
     padding: 0;
   }
   .entry,
   .paper {
-    padding-block: 1.4rem;
+    padding: 1.4rem clamp(1.1rem, 2.5vw, 1.75rem);
     border-bottom: 1px solid var(--global-divider-color);
   }
-  .entry:first-child,
-  .paper:first-child {
-    border-top: 1px solid var(--global-divider-color);
+  .entry:last-child,
+  .paper:last-child {
+    border-bottom: 0;
   }
   .entry {
     display: grid;
@@ -404,15 +414,6 @@ const topicMarks = [
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
-  .closing-layout {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  }
-  .closing-layout .section-heading {
-    margin-bottom: 1.6rem;
-  }
-  .closing-layout .entry {
-    gap: 0.9rem;
-  }
   .update :global(p) {
     margin: 0;
   }
@@ -420,8 +421,9 @@ const topicMarks = [
     margin-block: 1.3rem 0.5rem;
   }
   .publication-note {
-    padding-block: 1.4rem;
-    border-top: 1px solid var(--global-divider-color);
+    padding: 1.4rem clamp(1.1rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--global-divider-color);
+    background: var(--global-card-bg-color);
     color: var(--global-text-color);
   }
   @container (max-width: 29.5rem) {
@@ -432,38 +434,36 @@ const topicMarks = [
     }
   }
   @media (max-width: 52rem) {
-    .hero-layout {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-      gap: 1.75rem;
-    }
     .split-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+      grid-template-columns: 1fr;
+    }
+    .research-cards {
+      grid-template-columns: 1fr;
+    }
+    .research-card-content {
+      display: grid;
+      grid-template-columns: 1.6rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .topic-mark {
+      margin-bottom: 0;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .hero-band {
+      --hero-art-height: clamp(13.5rem, 56vw, 16rem);
+      min-height: auto;
+      padding-top: 3.5rem;
+    }
+    .hero-band.with-field {
+      padding-bottom: calc(var(--hero-art-height) + 0.75rem);
+    }
+    .hero-copy {
+      width: 100%;
     }
     .entry {
       grid-template-columns: 1fr;
       gap: 0.4rem;
-    }
-  }
-  @media (max-width: 43rem) {
-    .hero-band,
-    .band {
-      padding-block: 3.5rem;
-    }
-    .hero-layout,
-    .split-layout,
-    .closing-layout {
-      grid-template-columns: 1fr;
-      gap: 1.9rem;
-    }
-    .hero-avatar {
-      max-width: 30rem;
-    }
-    .research-card {
-      gap: 0.85rem;
-      padding: 1.1rem;
-    }
-    .closing-layout {
-      gap: 3.5rem;
     }
   }
 </style>

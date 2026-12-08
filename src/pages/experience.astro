@@ -1,23 +1,22 @@
 ---
 import { site } from '@config/site';
 import { experience } from '@data/experience';
-import Page from '@layouts/Page.astro';
+import IndexPage from '@layouts/IndexPage.astro';
 ---
 
-<Page title="Experience" description={`Education and research experience of ${site.author.name}`}>
-  <div class="experience-page">
-    <header class="post-header" data-reveal="hero">
-      <h1 class="post-title">EXPERIENCE</h1>
-    </header>
-
-    <section class="experience-band" aria-labelledby="education">
+<IndexPage
+  title="Experience"
+  description={`Education and research experience of ${site.author.name}`}
+>
+  <section class="index-band" aria-labelledby="education">
+    <div class="page-container index-columns">
       <h2 id="education" class="section-heading" data-reveal>
-        <span class="section-eyebrow" aria-hidden="true">01</span> Education
+        <span class="section-index" aria-hidden="true">01</span> Education
       </h2>
       <div>
         {
           experience.education.map((entry) => (
-            <article class="entry" data-reveal>
+            <article class="entry index-cell" data-reveal>
               <p class="entry-meta">{entry.period}</p>
               <h3>{entry.title}</h3>
               <p class="entry-role">
@@ -48,16 +47,18 @@ import Page from '@layouts/Page.astro';
           ))
         }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="experience-band" aria-labelledby="research">
+  <section class="index-band" aria-labelledby="research">
+    <div class="page-container index-columns">
       <h2 id="research" class="section-heading" data-reveal>
-        <span class="section-eyebrow" aria-hidden="true">02</span> Research
+        <span class="section-index" aria-hidden="true">02</span> Research
       </h2>
       <div>
         {
           experience.research.map((entry) => (
-            <article class="entry" data-reveal>
+            <article class="entry index-cell" data-reveal>
               <p class="entry-meta">{entry.period}</p>
               <h3>{entry.title}</h3>
               <p class="entry-role">
@@ -73,16 +74,18 @@ import Page from '@layouts/Page.astro';
           ))
         }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="experience-band" aria-labelledby="capabilities">
+  <section class="index-band" aria-labelledby="capabilities">
+    <div class="page-container index-columns">
       <h2 id="capabilities" class="section-heading" data-reveal>
-        <span class="section-eyebrow" aria-hidden="true">03</span> Capabilities &amp; Stack
+        <span class="section-index" aria-hidden="true">03</span> Capabilities &amp; Stack
       </h2>
-      <div class="capabilities">
+      <div>
         {
           experience.capabilities.map(({ group, items }) => (
-            <div data-reveal>
+            <div class="index-cell" data-reveal>
               <h3>{group}</h3>
               <ul class="tags">
                 {items.map((item) => (
@@ -93,43 +96,11 @@ import Page from '@layouts/Page.astro';
           ))
         }
       </div>
-    </section>
-  </div>
-</Page>
+    </div>
+  </section>
+</IndexPage>
 
 <style>
-  .experience-page {
-    padding-top: clamp(1.5rem, 5vw, 4.25rem);
-  }
-
-  .post-header {
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .experience-band {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    column-gap: clamp(2rem, 6vw, 7rem);
-    padding-block: clamp(3rem, 6vw, 5.5rem);
-    border-top: 1px solid var(--global-divider-color);
-  }
-
-  .section-heading {
-    max-width: 15ch;
-    margin: 0;
-  }
-
-  .section-eyebrow {
-    display: block;
-    margin-bottom: 0.8rem;
-  }
-
-  .entry + .entry {
-    border-top: 1px solid var(--global-divider-color);
-    margin-top: 2rem;
-    padding-top: 2rem;
-  }
-
   .entry-meta {
     margin: 0 0 0.65rem;
     color: var(--global-text-color-light);
@@ -162,11 +133,6 @@ import Page from '@layouts/Page.astro';
     margin-top: 1.5rem;
   }
 
-  .capabilities {
-    display: grid;
-    gap: 2rem;
-  }
-
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -180,24 +146,7 @@ import Page from '@layouts/Page.astro';
     border: 1px solid var(--global-divider-color);
     border-radius: 3px;
     padding: 0.25rem 0.6rem;
-    background: var(--global-card-bg-color);
+    background: var(--global-section-alt);
     font: 400 0.76rem/1.6 var(--font-mono);
-  }
-
-  @media (max-width: 700px) {
-    .experience-band {
-      grid-template-columns: 1fr;
-      row-gap: 1.75rem;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      vertical-align: middle;
-      margin: 0 0.5rem 0 0;
-    }
-
-    .section-heading {
-      max-width: none;
-    }
   }
 </style>

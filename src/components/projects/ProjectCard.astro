@@ -40,7 +40,7 @@ const isExternal = !!project.data.redirect;
         <span class="project-arrow" aria-hidden="true">{isExternal ? '↗' : '→'}</span>
       </a>
     </h3>
-    {project.data.description && <p class="card-text">{project.data.description}</p>}
+    {project.data.description && <p class="project-description">{project.data.description}</p>}
     {
       project.data.github && (
         <div class="project-links">
@@ -68,14 +68,15 @@ const isExternal = !!project.data.redirect;
   .project-card {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 5px;
+    outline: 1px solid transparent;
+    outline-offset: -1px;
     background: var(--global-card-bg-color);
   }
 
   .project-card:hover,
   .project-card:focus-within {
-    border-color: var(--global-border-hover);
+    outline-color: var(--global-border-hover);
+    background: var(--global-card-hover-bg);
   }
 
   .card-img-top {
@@ -85,7 +86,7 @@ const isExternal = !!project.data.redirect;
   }
 
   .card-body {
-    padding: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
   }
 
   .card-title-link {
@@ -93,7 +94,7 @@ const isExternal = !!project.data.redirect;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    color: var(--global-heading-color);
+    color: var(--global-strong-color);
   }
 
   .card-title-link::after {
@@ -107,7 +108,7 @@ const isExternal = !!project.data.redirect;
     font-size: 1rem;
   }
 
-  .card-text {
+  .project-description {
     margin-top: 0.65rem;
   }
 

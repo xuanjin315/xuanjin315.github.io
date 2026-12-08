@@ -155,6 +155,8 @@ socials: {
 
 ## 5. About page content
 
+The homepage hero uses the orbital sculpture in `src/components/HeroParticleField.astro`. The component renders a static version when WebGL is unavailable and honors reduced motion.
+
 Edit `src/data/about.mdx` for the opening research statement. Set the homepage labels, research topics, and visibility of the research and experience bands in `src/config/homepage.ts` (`site.homepage`). The experience preview uses the first education and research entries in `src/data/experience.yml`. The About page also reads:
 
 - **Announcements**: up to `site.announcements.limit` items from `src/content/announcements/`
@@ -709,7 +711,7 @@ features: {
   darkmode: true,       // dark/light toggle in navbar
   search: true,         // ⌘K search
   progressBar: true,    // scroll-progress hairline beneath the site navbar
-  editorialMotion: true, // particles and scroll reveals (respects reduced motion)
+  editorialMotion: true, // hero sculpture and scroll reveals (respects reduced motion)
   backToTop: true,      // floating back-to-top button
   masonry: true,        // auto masonry layout for projects
   mediumZoom: true,     // click-to-zoom on images
@@ -723,7 +725,7 @@ features: {
 
 ## 22. Custom styles
 
-Edit the surface, text and divider colors in `src/styles/_colors.css`. The `:root` rule defines the light palette, and `html[data-theme='dark']` defines the dark palette. Set the Geist font families and display sizes in `src/styles/_typography.css`.
+Edit the surface, text and divider colors in `src/styles/_colors.css`. The `:root` rule defines the light palette, and `html[data-theme='dark']` defines the dark palette. Fontsource supplies Space Grotesk for headings, Inter for body copy and JetBrains Mono for navigation and metadata. The font imports live in `src/styles/global.css`, and `src/styles/_typography.css` sets their sizes and weights.
 
 ---
 

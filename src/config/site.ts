@@ -236,7 +236,7 @@ export const site = {
      * Disable if you prefer full page reloads (e.g. for accessibility reasons).
      */
     viewTransitions: true,
-    /** Show the background particle field and reveal editorial sections on scroll. */
+    /** Show the homepage hero particle sculpture and reveal editorial sections on scroll. */
     editorialMotion: true,
     /** Show social sharing links (X, LinkedIn, Facebook, email) at the bottom of blog posts. */
     socialShare: true,

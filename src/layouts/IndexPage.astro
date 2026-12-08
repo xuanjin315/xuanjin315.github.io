@@ -1,0 +1,94 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  introduction?: string;
+}
+
+const { title, description, introduction } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <slot name="head" slot="head" />
+  <div class="index-page">
+    <header class="page-container title-band" data-reveal="hero">
+      <h1 class="post-title">{title.toUpperCase()}</h1>
+      {introduction && <p>{introduction}</p>}
+    </header>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  :global(main:has(> .index-page)),
+  .index-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .index-page,
+  .index-page > :global(.index-band:last-child) {
+    flex: 1;
+  }
+
+  .title-band,
+  .index-page :global(.index-band) {
+    padding-block: 4.5rem;
+  }
+
+  .title-band p {
+    margin-top: 0.85rem;
+    max-width: 62ch;
+  }
+
+  .index-page :global(.index-band) {
+    border-top: 1px solid var(--global-band-divider);
+  }
+
+  .index-page > :global(.index-band:nth-child(even)) {
+    background: var(--global-section-alt);
+  }
+
+  .index-page :global(.index-columns) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr);
+    align-items: start;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+
+  .index-page :global(.section-heading) {
+    display: flex;
+    align-items: center;
+    column-gap: 0.85rem;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .index-page :global(.index-cell) {
+    padding: 1.75rem;
+    border: 1px solid var(--global-grid-line);
+    background: var(--global-card-bg-color);
+  }
+
+  .index-page :global(.index-cell + .index-cell) {
+    border-top: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .title-band,
+    .index-page :global(.index-band) {
+      padding-block: 3rem;
+    }
+
+    .index-page :global(.index-columns) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.6rem;
+    }
+
+    .index-page :global(.index-cell) {
+      padding: 1.25rem;
+    }
+  }
+</style>
